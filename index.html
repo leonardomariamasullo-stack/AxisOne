@@ -190,4 +190,639 @@ section{min-height:100vh;position:relative;}
 /* CONTATTI */
 #contatti{background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,0.05);}
 .contatti-inner{padding:8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
-.contatti-section-label{font-size:0.68rem;letter-spacing:0.35em;
+.contatti-section-label{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:0.8rem;}
+.contatti-section-label::before{content:'';width:24px;height:1px;background:var(--muted);}
+.contatti-names{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;line-height:2.2;color:rgba(245,245,240,0.9);margin-bottom:2.5rem;}
+.contatti-names span{color:var(--muted);font-size:0.72rem;font-weight:400;letter-spacing:0.05em;font-family:'Space Grotesk',sans-serif;display:block;line-height:1;margin-top:-0.4rem;margin-bottom:0.8rem;}
+.social-list{display:flex;flex-direction:column;gap:0;margin-bottom:2.5rem;}
+.social-item{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.06);transition:opacity 0.2s;}
+.social-item:hover{opacity:0.6;}
+.social-icon{width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.social-icon svg{width:16px;height:16px;fill:var(--white);}
+.social-handle{font-size:0.85rem;letter-spacing:0.08em;}
+.contatti-dm{font-size:0.84rem;line-height:1.8;color:rgba(245,245,240,0.55);border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;}
+.contatti-big{font-family:'Rajdhani',sans-serif;font-size:clamp(3rem,6vw,5rem);font-weight:700;text-transform:uppercase;line-height:0.9;margin-bottom:2rem;letter-spacing:0.02em;}
+.contatti-tagline{font-size:0.88rem;line-height:1.8;color:rgba(245,245,240,0.5);max-width:340px;}
+
+footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.3);text-transform:uppercase;}
+.footer-copy{font-size:0.7rem;letter-spacing:0.1em;color:rgba(255,255,255,0.2);}
+
+/* QUICK VIEW MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  z-index:500;display:none;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:#f5f5f0;color:#0a0a0a;max-width:880px;width:100%;max-height:90vh;
+  overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;width:36px;height:36px;background:#0a0a0a;color:#fff;
+  border:none;font-size:1.2rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;
+}
+.modal-gallery{background:#ffffff;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.modal-main-img{width:100%;max-height:360px;object-fit:contain;}
+.modal-thumbs{display:flex;gap:0.6rem;}
+.modal-thumb{width:64px;height:64px;border:1px solid rgba(0,0,0,0.15);padding:4px;cursor:pointer;object-fit:contain;background:#fff;}
+.modal-thumb.active{border:2px solid #0a0a0a;}
+.modal-body{padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1rem;}
+.modal-cat{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:#777;}
+.modal-title{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;text-transform:uppercase;line-height:1.1;}
+.modal-price{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;}
+.modal-specs{list-style:none;font-size:0.82rem;color:#333;line-height:1.8;border-top:1px solid rgba(0,0,0,0.1);border-bottom:1px solid rgba(0,0,0,0.1);padding:0.9rem 0;}
+.modal-specs li::before{content:'— ';color:#0a0a0a;font-weight:700;}
+
+/* TOAST NOTIFICATION */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;background:#0a0a0a;color:#f5f5f0;
+  border:1px solid rgba(255,255,255,0.2);padding:1rem 1.5rem;z-index:600;
+  font-size:0.82rem;line-height:1.5;max-width:340px;box-shadow:0 15px 35px rgba(0,0,0,0.4);
+  transform:translateY(140%);transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
+}
+.toast.show{transform:translateY(0);}
+.toast strong{display:block;font-family:'Rajdhani',sans-serif;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;color:#fff;}
+
+@media(max-width:900px){
+  .shop-grid{grid-template-columns:1fr;}
+  .modal-box{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0.9rem 1.5rem;}
+  .nav-links{display:none;flex-direction:column;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(10,10,10,0.98);align-items:center;justify-content:center;gap:2.5rem;z-index:200;}
+  .nav-links.open{display:flex;}
+  .nav-links a{font-size:1.1rem;}
+  .hamburger{display:flex;z-index:300;}
+  .home-content{padding:1.8rem 1.5rem;}
+  .chisiamo-inner{grid-template-columns:1fr;gap:2.5rem;padding:5rem 1.5rem;}
+  .chisiamo-text{padding-left:0;}
+  .fomo-inner,.raw-inner,.zaini-inner{padding:5rem 1.5rem;}
+  .contatti-inner{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
+  .fomo-grid,.raw-grid{grid-template-columns:repeat(2,1fr);}
+  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE BAR -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>AXIS//ONE DROP 01 LIVE</span>
+    <span>•</span>
+    <span>SPEDIZIONI IN TUTTA ITALIA</span>
+    <span>•</span>
+    <span>FOMO//2LIFE &amp; RAW//2LIFE</span>
+    <span>•</span>
+    <span>ORDINI DIRETTI IN DM SU INSTAGRAM &amp; TIKTOK</span>
+    <span>•</span>
+    <span>AXIS//ONE DROP 01 LIVE</span>
+    <span>•</span>
+    <span>SPEDIZIONI IN TUTTA ITALIA</span>
+    <span>•</span>
+    <span>FOMO//2LIFE &amp; RAW//2LIFE</span>
+    <span>•</span>
+    <span>ORDINI DIRETTI IN DM SU INSTAGRAM &amp; TIKTOK</span>
+    <span>•</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-badge">A//O</div>
+    <span class="nav-logo-text">AXIS//ONE</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#chi-siamo">Chi siamo</a></li>
+    <li><a href="#fomo">FOMO//2LIFE</a></li>
+    <li><a href="#raw">RAW//2LIFE</a></li>
+    <li><a href="#zaini">Zaini</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="home-hero">
+    <div class="home-bg">
+      <div class="home-img-placeholder" id="homeImg1">[ FOTO DI GRUPPO ]</div>
+    </div>
+    <div class="home-overlay"></div>
+    <div class="home-content">
+      <p class="home-eyebrow">Streetwear — Alife, Campania</p>
+      <h1 class="home-title">
+        <span>Esprimi</span>
+        <span>il tuo stile</span>
+        <span>con AXIS//ONE</span>
+      </h1>
+      <p class="home-sub">Non siamo un brand per tutti. Siamo per chi sa già chi è — e lo dimostra ogni giorno attraverso quello che indossa.</p>
+      <div class="home-actions">
+        <a href="#fomo" class="home-cta">Scopri il Drop</a>
+        <a href="#raw" class="home-cta-sec">Linea RAW</a>
+      </div>
+    </div>
+    <span class="home-scroll">Scroll</span>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo">
+  <div class="chisiamo-inner">
+    <div class="chisiamo-img-wrap">
+      <div class="chisiamo-img-placeholder" id="chisiamoImg">[ FOTO ORIZZONTALE ]</div>
+      <div class="chisiamo-img-label">AXIS//ONE</div>
+    </div>
+    <div class="chisiamo-text">
+      <p class="section-label">Chi siamo</p>
+      <h2 class="chisiamo-title">Nati ad<br>Alife.<br>Cresciuti<br>per strada.</h2>
+      <p class="chisiamo-desc">AXIS//ONE nasce in Campania da tre ragazzi con una visione chiara: creare capi che parlano prima ancora che tu apra bocca. Due divisioni, un'identità precisa, zero compromessi.</p>
+      <p class="team-title">Il team</p>
+      <div class="team-list">
+        <div class="team-member">
+          <div class="team-name">Leonardo Masullo</div>
+          <div class="team-role">Fondatore · Direttore creativo · Grafico principale · Referente del brand</div>
+        </div>
+        <div class="team-member">
+          <div class="team-name">Alfonso Farese</div>
+          <div class="team-role">Brand ambassador · Volto del brand · Relazioni esterne · Content creator</div>
+        </div>
+        <div class="team-member">
+          <div class="team-name">Alessandro Fappiano</div>
+          <div class="team-role">Graphic designer dedicato · Sviluppo visivo delle collezioni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOMO//2LIFE — SHOP & LOOKBOOK -->
+<section id="fomo">
+  <div class="fomo-inner">
+    <div class="fomo-header">
+      <div>
+        <p class="section-label" style="color:#666;">Drop 01 — La divisione della luce</p>
+        <h2 class="fomo-title">FOMO//2LIFE</h2>
+      </div>
+      <p class="fomo-tagline"><strong>Grafica pulita, tessuti pesanti, stampe ad alta definizione.</strong> Scegli la variante e la taglia: cliccando su ordina copieremo il riepilogo pronto da incollare in DM.</p>
+    </div>
+
+    <!-- CATALOGO HOODIE -->
+    <div class="shop-grid">
+
+      <!-- PRODOTTO 1: FREEDOM (6 VARIANTI) -->
+      <div class="product-card" id="card-freedom">
+        <div class="product-media" onclick="openModal('freedom')">
+          <span class="product-badge">6 Varianti</span>
+          <img src="hoodie-freedom-white-green.jpeg" alt="Hoodie FREEDOM Retro" class="img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie FREEDOM Fronte" class="img-front">
+          <span class="product-hover-hint">Passa sopra per il fronte</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <h3 class="product-name" id="freedom-title">Hoodie Unisex con Cappuccio FREEDOM Bianca/Verde</h3>
+            <span class="product-price">€59,99</span>
+          </div>
+          <p class="product-sub">Stampa frontale minimal <strong>AXIS//ONE</strong> e maxi grafica posteriore <strong>FREEDOM</strong>. Disponibile su base Bianca o Nera con 3 colorazioni grafica.</p>
+
+          <!-- Selettore Colore Felpa (Base) -->
+          <div class="selector-group">
+            <div class="selector-label">Colore Felpa (Base): <span id="freedom-base-label">Bianca</span></div>
+            <div class="pill-row" id="freedom-base-pills">
+              <button class="pill-btn active" onclick="selectFreedomBase('Bianca', this)">
+                <span class="color-dot" style="background:#ffffff;"></span> Bianca
+              </button>
+              <button class="pill-btn" onclick="selectFreedomBase('Nera', this)">
+                <span class="color-dot" style="background:#111111;"></span> Nera
+              </button>
+            </div>
+          </div>
+
+          <!-- Selettore Colore Grafica -->
+          <div class="selector-group">
+            <div class="selector-label">Colore Grafica: <span id="freedom-gfx-label">Verde</span></div>
+            <div class="pill-row" id="freedom-gfx-pills">
+              <button class="pill-btn active" onclick="selectFreedomGfx('Verde', this)">
+                <span class="color-dot" style="background:#5c8d67;"></span> Verde
+              </button>
+              <button class="pill-btn" onclick="selectFreedomGfx('Viola', this)">
+                <span class="color-dot" style="background:#7b4b94;"></span> Viola
+              </button>
+              <button class="pill-btn" onclick="selectFreedomGfx('Azzurra', this)">
+                <span class="color-dot" style="background:#3898ec;"></span> Azzurra
+              </button>
+            </div>
+          </div>
+
+          <!-- Selettore Taglia -->
+          <div class="selector-group">
+            <div class="selector-label">Taglia: <span id="freedom-size-label">L</span></div>
+            <div class="pill-row" id="freedom-size-pills">
+              <button class="pill-btn" onclick="selectSize('freedom', 'S', this)">S</button>
+              <button class="pill-btn" onclick="selectSize('freedom', 'M', this)">M</button>
+              <button class="pill-btn active" onclick="selectSize('freedom', 'L', this)">L</button>
+              <button class="pill-btn" onclick="selectSize('freedom', 'XL', this)">XL</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <button class="btn-order" onclick="orderProduct('freedom')">Ordina in DM</button>
+            <button class="btn-details" onclick="openModal('freedom')">Dettagli</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODOTTO 2: I'M IN PRIME -->
+      <div class="product-card" id="card-prime">
+        <div class="product-media" onclick="openModal('prime')">
+          <span class="product-badge">Limited Drop</span>
+          <img src="hoodie-prime-white.jpeg" alt="Hoodie I'M IN PRIME Retro" class="img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie I'M IN PRIME Fronte" class="img-front">
+          <span class="product-hover-hint">Passa sopra per il fronte</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <h3 class="product-name" id="prime-title">Hoodie Unisex con Cappuccio I'M IN PRIME Bianca</h3>
+            <span class="product-price">€59,99</span>
+          </div>
+          <p class="product-sub">Logo centrale <strong>AXIS//ONE</strong> sul petto e grafica posteriore <strong>I'M IN PRIME</strong> con dettagli metallizzati e firma <em>-ALIFE-</em>.</p>
+
+          <!-- Selettore Colore Felpa (Base) -->
+          <div class="selector-group">
+            <div class="selector-label">Colore Felpa (Base): <span id="prime-base-label">Bianca</span></div>
+            <div class="pill-row">
+              <button class="pill-btn active" onclick="selectPrimeBase('Bianca', this)">
+                <span class="color-dot" style="background:#ffffff;"></span> Bianca
+              </button>
+              <button class="pill-btn" onclick="selectPrimeBase('Nera', this)">
+                <span class="color-dot" style="background:#111111;"></span> Nera
+              </button>
+            </div>
+          </div>
+
+          <!-- Selettore Taglia -->
+          <div class="selector-group">
+            <div class="selector-label">Taglia: <span id="prime-size-label">L</span></div>
+            <div class="pill-row">
+              <button class="pill-btn" onclick="selectSize('prime', 'S', this)">S</button>
+              <button class="pill-btn" onclick="selectSize('prime', 'M', this)">M</button>
+              <button class="pill-btn active" onclick="selectSize('prime', 'L', this)">L</button>
+              <button class="pill-btn" onclick="selectSize('prime', 'XL', this)">XL</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <button class="btn-order" onclick="orderProduct('prime')">Ordina in DM</button>
+            <button class="btn-details" onclick="openModal('prime')">Dettagli</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LOOKBOOK FOMO//2LIFE -->
+    <div class="lookbook-header">
+      <h3 class="lookbook-title">Lookbook // FOMO</h3>
+      <span style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#777;">Archivio Visivo</span>
+    </div>
+    <div class="fomo-grid">
+      <div class="fomo-cell"><img src="fomo1.jpeg" alt="FOMO//2LIFE 1"></div>
+      <div class="fomo-cell"><img src="fomo2.jpeg" alt="FOMO//2LIFE 2"></div>
+      <div class="fomo-cell"><img src="fomo3.jpeg" alt="FOMO//2LIFE 3"></div>
+      <div class="fomo-cell"><img src="fomo4.jpeg" alt="FOMO//2LIFE 4"></div>
+      <div class="fomo-cell"><img src="fomo5.jpeg" alt="FOMO//2LIFE 5"></div>
+      <div class="fomo-cell"><img src="fomo6.jpeg" alt="FOMO//2LIFE 6"></div>
+    </div>
+    <div class="fomo-manifesto">
+      <p>FOMO//2LIFE è la faccia pulita di AXIS//ONE. Quella che guarda dritto, non si nasconde e non ha bisogno di giustificarsi. Ogni scelta grafica è lì perché ci doveva stare: né un millimetro in più, né uno in meno.</p>
+      <p class="fomo-last">Non segue. Viene seguita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RAW//2LIFE -->
+<section id="raw">
+  <div class="raw-inner">
+    <div class="raw-header">
+      <div>
+        <span class="raw-tag">Divisione 02 — Senza Filtri</span>
+        <h2 class="raw-title">RAW<span class="slash">//</span>2LIFE</h2>
+      </div>
+    </div>
+    <div class="raw-grid">
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1410;color:#6e5a42;">Foto 1</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#141a10;color:#4e6535;">Foto 2</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1610;color:#6e5a38;">Foto 3</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1200;color:#8B3A1A;">Foto 4</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#141410;color:#5c5848;">Foto 5</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a150e;color:#6e4a32;">Foto 6</div></div>
+    </div>
+    <div class="raw-text-block">
+      <p>Tessuti pesanti, cuciture solide, stampe che resistono ai lavaggi. RAW//2LIFE è l'ombra di AXIS//ONE: grafiche grezze e distorte che parlano di strada, cemento e realtà senza filtri.</p>
+      <p class="raw-last">Non è per tutti. Ed è esattamente questo il punto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- I NOSTRI ZAINI -->
+<section id="zaini">
+  <div class="zaini-inner">
+    <p class="section-label">Accessori &amp; Collezione</p>
+    <h2 class="zaini-title">I nostri <span class="zaini-title-accent">zaini</span></h2>
+    <div class="zaini-carousel">
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide">
+            <img src="zaino1.jpeg" alt="Zaino 1">
+            <span class="carousel-label">AXIS//ONE — Zaini</span>
+            <span class="carousel-counter">01</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="zaino2.jpeg" alt="Zaino 2">
+            <span class="carousel-label">AXIS//ONE — Zaini</span>
+            <span class="carousel-counter">02</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="zaino3.jpeg" alt="Zaino 3">
+            <span class="carousel-label">AXIS//ONE — Zaini</span>
+            <span class="carousel-counter">03</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="zaino4.jpeg" alt="Zaino 4">
+            <span class="carousel-label">AXIS//ONE — Zaini</span>
+            <span class="carousel-counter">04</span>
+          </div>
+          <div class="carousel-slide">
+            <img src="zaino5.jpeg" alt="Zaino 5">
+            <span class="carousel-label">AXIS//ONE — Zaini</span>
+            <span class="carousel-counter">05</span>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="carouselPrev()" aria-label="Precedente">&#8592;</button>
+        <button class="carousel-btn" onclick="carouselNext()" aria-label="Successiva">&#8594;</button>
+        <div class="carousel-progress"><div class="carousel-progress-bar" id="progressBar"></div></div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="contatti-inner">
+    <div class="contatti-left">
+      <p class="contatti-section-label">Contatti &amp; Ordini</p>
+      <div class="contatti-names">
+        Leonardo Masullo
+        <span>Fondatore &amp; Direttore Creativo</span>
+        Alfonso Farese
+        <span>Brand Ambassador &amp; Content Creator</span>
+        Alessandro Fappiano
+        <span>Graphic Designer</span>
+      </div>
+      <div class="social-list">
+        <a href="https://instagram.com/_axis.one_" target="_blank" class="social-item">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <span class="social-handle">@_axis.one_ (Instagram)</span>
+        </a>
+        <a href="https://www.tiktok.com/@axis.one25" target="_blank" class="social-item">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </div>
+          <span class="social-handle">@axis.one25 (TikTok)</span>
+        </a>
+      </div>
+      <p class="contatti-dm">Per capi personalizzati o articoli con stampa all-over, scrivici in DM su Instagram o TikTok: chatta direttamente con il nostro team design e costruiamo insieme il tuo pezzo.</p>
+    </div>
+    <div class="contatti-right">
+      <h2 class="contatti-big">Fatti<br>sentire.</h2>
+      <p class="contatti-tagline">Nessun modulo freddo o attesa infinita. Abbiamo una DM sempre aperta e la voglia di portare il nostro stile addosso a chi lo sa portare davvero.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">AXIS//ONE &copy; 2026</span>
+  <span class="footer-copy">Alife, Campania — Streetwear</span>
+</footer>
+
+<!-- QUICK VIEW PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-gallery">
+      <img src="" alt="Prodotto" class="modal-main-img" id="modalMainImg">
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-body">
+      <span class="modal-cat">AXIS//ONE — FOMO//2LIFE</span>
+      <h3 class="modal-title" id="modalTitle">Titolo Prodotto</h3>
+      <div class="modal-price">€59,99</div>
+      <ul class="modal-specs" id="modalSpecs">
+        <li>Vestibilità Unisex Relaxed / Street Fit</li>
+        <li>Cotone pesante ad alta densità (Heavyweight)</li>
+        <li>Stampa frontale AXIS//ONE + maxi grafica posteriore</li>
+        <li>Spedizione tracciata in tutta Italia in 24/48h</li>
+      </ul>
+      <p style="font-size:0.78rem;color:#555;line-height:1.5;">Seleziona le tue preferenze direttamente dalla card e clicca su <strong>Ordina in DM</strong>: il messaggio verrà copiato in automatico e verrai reindirizzato sul nostro Instagram.</p>
+      <button class="btn-order" id="modalOrderBtn" style="margin-top:auto;">Ordina questo capo in DM</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="orderToast">
+  <strong>Riepilogo copiato!</strong>
+  <span id="toastText">Incolla il messaggio nella chat Instagram di @_axis.one_ per confermare l'ordine.</span>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+var productsState = {
+  freedom: {
+    base: 'Bianca',
+    gfx: 'Verde',
+    size: 'L',
+    price: '€59,99'
+  },
+  prime: {
+    base: 'Bianca',
+    size: 'L',
+    price: '€59,99'
+  }
+};
+
+function updateFreedomTitle(){
+  var s = productsState.freedom;
+  var fullTitle = 'Hoodie Unisex con Cappuccio FREEDOM ' + s.base + '/' + s.gfx;
+  document.getElementById('freedom-title').textContent = fullTitle;
+}
+
+function selectFreedomBase(val, btn){
+  productsState.freedom.base = val;
+  document.getElementById('freedom-base-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateFreedomTitle();
+}
+
+function selectFreedomGfx(val, btn){
+  productsState.freedom.gfx = val;
+  document.getElementById('freedom-gfx-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateFreedomTitle();
+}
+
+function selectPrimeBase(val, btn){
+  productsState.prime.base = val;
+  document.getElementById('prime-base-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prime-title').textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + val;
+}
+
+function selectSize(prodKey, val, btn){
+  productsState[prodKey].size = val;
+  document.getElementById(prodKey + '-size-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function orderProduct(prodKey){
+  var msg = '';
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    msg = "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio FREEDOM " + f.base + "/" + f.gfx + "\n- Colore Felpa: " + f.base + "\n- Colore Grafica: " + f.gfx + "\n- Taglia: " + f.size + "\n- Prezzo: " + f.price;
+  } else {
+    var p = productsState.prime;
+    msg = "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base + "\n- Colore Felpa: " + p.base + "\n- Taglia: " + p.size + "\n- Prezzo: " + p.price;
+  }
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).catch(function(){});
+  }
+
+  var toast = document.getElementById('orderToast');
+  document.getElementById('toastText').textContent = "Dettagli copiati! Stiamo aprendo Instagram @_axis.one_: incolla il messaggio in DM.";
+  toast.classList.add('show');
+  setTimeout(function(){ toast.classList.remove('show'); }, 5000);
+
+  setTimeout(function(){
+    window.open('https://instagram.com/_axis.one_', '_blank');
+  }, 900);
+}
+
+function openModal(prodKey){
+  var modal = document.getElementById('productModal');
+  var mainImg = document.getElementById('modalMainImg');
+  var thumbs = document.getElementById('modalThumbs');
+  var title = document.getElementById('modalTitle');
+  var orderBtn = document.getElementById('modalOrderBtn');
+
+  thumbs.innerHTML = '';
+  var images = [];
+
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    title.textContent = 'Hoodie Unisex con Cappuccio FREEDOM ' + f.base + '/' + f.gfx;
+    images = ['hoodie-freedom-white-green.jpeg', 'hoodie-front-white.jpeg'];
+  } else {
+    var p = productsState.prime;
+    title.textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base;
+    images = ['hoodie-prime-white.jpeg', 'hoodie-front-white.jpeg'];
+  }
+
+  mainImg.src = images[0];
+  images.forEach(function(src, idx){
+    var img = document.createElement('img');
+    img.src = src;
+    img.className = 'modal-thumb' + (idx === 0 ? ' active' : '');
+    img.onclick = function(){
+      mainImg.src = src;
+      thumbs.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+      img.classList.add('active');
+    };
+    thumbs.appendChild(img);
+  });
+
+  orderBtn.onclick = function(){
+    closeModal();
+    orderProduct(prodKey);
+  };
+
+  modal.classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('productModal').classList.remove('open');
+}
+function closeModalOnBg(e){
+  if(e.target.id === 'productModal') closeModal();
+}
+
+var current=0;
+var total=5;
+var progress=0;
+var progressTimer=null;
+var INTERVAL=4650;
+
+var track=document.getElementById('carouselTrack');
+var dotsWrap=document.getElementById('carouselDots');
+var bar=document.getElementById('progressBar');
+
+for(var i=0;i<total;i++){
+  var d=document.createElement('div');
+  d.className='carousel-dot'+(i===0?' active':'');
+  (function(idx){d.onclick=function(){goTo(idx);};})(i);
+  dotsWrap.appendChild(d);
+}
+
+function updateDots(){
+  document.querySelectorAll('.carousel-dot').forEach(function(d,i){
+    d.classList.toggle('active',i===current);
+  });
+}
+
+function goTo(n){
+  current=n;
+  track.style.transform='translateX(-'+current*100+'%)';
+  updateDots();
+  resetProgress();
+}
+
+function carouselNext(){goTo((current+1)%total);}
+function carouselPrev(){goTo((current-1+total)%total);}
+
+function resetProgress(){
+  if(progressTimer)clearInterval(progressTimer);
+  progress=0;
+  bar.style.width='0%';
+  progressTimer=setInterval(function(){
+    progress+=100/(INTERVAL/50);
+    bar.style.width=Math.min(progress,100)+'%';
+    if(progress>=100){carouselNext();}
+  },50);
+}
+
+resetProgress();
+</script>
+</body>
+</html>
