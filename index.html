@@ -50,9 +50,10 @@ nav{
 .hamburger span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;}
 
 section{min-height:100vh;position:relative;}
+body.section-focus-mode .base-section{display:none;}
 
 /* SEZIONI APERTBILI SOLO SU CLICK */
-.click-only-section{display:none;border-top:2px solid rgba(255,255,255,0.14);border-bottom:2px solid rgba(255,255,255,0.14);}
+.click-only-section{display:none;padding-top:85px;}
 .click-only-section.open{display:flex;}
 .back-to-main-btn{
   background:transparent;color:var(--white);border:1px solid rgba(245,245,240,0.35);
@@ -152,8 +153,8 @@ section{min-height:100vh;position:relative;}
 .btn-details:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.04);}
 
 /* FOMO//2LIFE — LOOKBOOK & IDENTITA' */
-#fomo{background:#f5f5f0;color:#0a0a0a;flex-direction:column;justify-content:center;}
-.fomo-inner{padding:8rem 3rem;width:100%;}
+#fomo{background:#f5f5f0;color:#0a0a0a;flex-direction:column;justify-content:flex-start;}
+.fomo-inner{padding:4.5rem 3rem 8rem;width:100%;}
 .fomo-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3.5rem;border-bottom:1px solid rgba(10,10,10,0.12);padding-bottom:2rem;}
 .fomo-title{font-family:'Rajdhani',sans-serif;font-size:clamp(3.2rem,8vw,7rem);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:#0a0a0a;line-height:0.88;}
 .fomo-tagline{max-width:420px;font-size:0.9rem;line-height:1.6;color:#444;}
@@ -171,9 +172,9 @@ section{min-height:100vh;position:relative;}
 .fomo-last{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#0a0a0a;margin-top:1rem;}
 
 /* RAW//2LIFE */
-#raw{background:var(--black);flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+#raw{background:var(--black);flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;}
 #raw::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.012) 2px,rgba(255,255,255,0.012) 4px);pointer-events:none;}
-.raw-inner{padding:8rem 3rem;position:relative;z-index:1;width:100%;}
+.raw-inner{padding:4.5rem 3rem 8rem;position:relative;z-index:1;width:100%;}
 .raw-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;}
 .raw-title{font-family:'Pirata One',cursive;font-size:clamp(3.5rem,9vw,8.5rem);line-height:0.85;color:var(--white);text-transform:uppercase;letter-spacing:0.02em;}
 .raw-title .slash{color:var(--rust-light);}
@@ -186,8 +187,8 @@ section{min-height:100vh;position:relative;}
 .raw-last{font-family:'Pirata One',cursive;font-size:1.4rem;color:rgba(245,245,240,0.9);margin-top:1.2rem;}
 
 /* I NOSTRI ZAINI */
-#zaini{background:#0d0d0d;flex-direction:column;justify-content:center;}
-.zaini-inner{padding:8rem 3rem;width:100%;}
+#zaini{background:#0d0d0d;flex-direction:column;justify-content:flex-start;}
+.zaini-inner{padding:4.5rem 3rem 8rem;width:100%;}
 .zaini-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;}
 .zaini-title-accent{color:var(--muted);}
 .zaini-carousel{position:relative;margin:3rem 0;}
@@ -277,7 +278,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   .drops-block{padding:4rem 1.5rem;}
   .chisiamo-inner{grid-template-columns:1fr;gap:2.5rem;padding:5rem 1.5rem;}
   .chisiamo-text{padding-left:0;}
-  .fomo-inner,.raw-inner,.zaini-inner{padding:5rem 1.5rem;}
+  .fomo-inner,.raw-inner,.zaini-inner{padding:4rem 1.5rem 5rem;}
   .contatti-inner{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
   .fomo-grid,.raw-grid{grid-template-columns:repeat(2,1fr);}
   footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
@@ -328,7 +329,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </nav>
 
 <!-- HOME + DROP RICORRENTI -->
-<section id="home">
+<section id="home" class="base-section">
   <div class="home-hero">
     <div class="home-bg">
       <div class="home-img-placeholder" id="homeImg1">[ FOTO DI GRUPPO ]</div>
@@ -475,7 +476,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </section>
 
 <!-- CHI SIAMO -->
-<section id="chi-siamo">
+<section id="chi-siamo" class="base-section">
   <div class="chisiamo-inner">
     <div class="chisiamo-img-wrap">
       <div class="chisiamo-img-placeholder" id="chisiamoImg">[ FOTO ORIZZONTALE ]</div>
@@ -507,7 +508,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 <!-- FOMO//2LIFE — LOOKBOOK & IDENTITA' (SOLO SU CLICK) -->
 <section id="fomo" class="click-only-section">
   <div class="fomo-inner">
-    <button type="button" class="back-to-main-btn light-theme" onclick="resetClickSections()">← Chiudi FOMO//2LIFE</button>
+    <button type="button" class="back-to-main-btn light-theme" onclick="resetClickSections()">← Torna alla Home</button>
     <div class="fomo-header">
       <div>
         <p class="section-label" style="color:#666;">Identità &amp; Lookbook</p>
@@ -538,7 +539,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 <!-- RAW//2LIFE (SOLO SU CLICK) -->
 <section id="raw" class="click-only-section">
   <div class="raw-inner">
-    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Chiudi RAW//2LIFE</button>
+    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Torna alla Home</button>
     <div class="raw-header">
       <div>
         <span class="raw-tag">Divisione 02 — Senza Filtri</span>
@@ -563,7 +564,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 <!-- I NOSTRI ZAINI (SOLO SU CLICK) -->
 <section id="zaini" class="click-only-section">
   <div class="zaini-inner">
-    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Chiudi Zaini</button>
+    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Torna alla Home</button>
     <p class="section-label">Accessori &amp; Collezione</p>
     <h2 class="zaini-title">I nostri <span class="zaini-title-accent">zaini</span></h2>
     <div class="zaini-carousel">
@@ -607,7 +608,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </section>
 
 <!-- CONTATTI -->
-<section id="contatti">
+<section id="contatti" class="base-section">
   <div class="contatti-inner">
     <div class="contatti-left">
       <p class="contatti-section-label">Contatti &amp; Ordini</p>
@@ -688,6 +689,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
 });
 
 function resetClickSections(){
+  document.body.classList.remove('section-focus-mode');
   document.querySelectorAll('.click-only-section').forEach(function(sec){
     sec.classList.remove('open');
   });
@@ -699,13 +701,14 @@ function resetClickSections(){
 function openClickSection(sectionId, ev){
   if(ev) ev.preventDefault();
   resetClickSections();
+  document.body.classList.add('section-focus-mode');
   var target = document.getElementById(sectionId);
   if(target){
     target.classList.add('open');
     var navId = sectionId === 'fomo' ? 'navFomo' : (sectionId === 'raw' ? 'navRaw' : 'navZaini');
     var navLink = document.getElementById(navId);
     if(navLink) navLink.classList.add('active-view');
-    target.scrollIntoView({behavior:'smooth', block:'start'});
+    window.scrollTo({top:0, behavior:'smooth'});
   }
 }
 
