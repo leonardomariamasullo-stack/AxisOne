@@ -44,9 +44,17 @@ nav{
 .nav-logo{display:flex;align-items:center;gap:0.8rem;text-decoration:none;}
 .nav-logo-text{font-family:'Rajdhani',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:0.15em;color:var(--white);text-transform:uppercase;}
 .nav-logo-badge{width:32px;height:32px;border:1.5px solid var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;color:var(--white);}
+.nav-right{display:flex;align-items:center;gap:1.6rem;}
 .nav-links{display:flex;gap:2rem;list-style:none;}
 .nav-links a{color:rgba(245,245,240,0.65);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
 .nav-links a:hover{color:var(--white);}
+.bag-btn{
+  background:var(--white);color:var(--black);border:1px solid var(--white);
+  padding:0.45rem 0.9rem;font-family:'Rajdhani',sans-serif;font-size:0.76rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+  white-space:nowrap;
+}
+.bag-btn:hover{background:transparent;color:var(--white);}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
 .hamburger span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;}
 
@@ -141,17 +149,24 @@ body.dedicated-view .dedicated-page.active{display:flex;}
 .pill-btn.active{background:#0a0a0a;color:#f5f5f0;border-color:#0a0a0a;}
 .color-dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,0.2);}
 
-.product-actions{display:grid;grid-template-columns:1fr auto;gap:0.6rem;margin-top:auto;padding-top:0.5rem;}
+.product-actions{display:flex;flex-direction:column;gap:0.55rem;margin-top:auto;padding-top:0.5rem;}
+.product-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;}
 .btn-order{
   background:#0a0a0a;color:#f5f5f0;border:1px solid #0a0a0a;
-  padding:0.85rem 1.2rem;font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;
-  letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;
+  padding:0.78rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;
 }
 .btn-order:hover{background:#222;}
+.btn-bag-add{
+  background:#f5f5f0;color:#0a0a0a;border:1px solid #0a0a0a;
+  padding:0.78rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.btn-bag-add:hover{background:#0a0a0a;color:#f5f5f0;}
 .btn-details{
-  background:transparent;color:#0a0a0a;border:1px solid rgba(10,10,10,0.25);
-  padding:0.85rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:700;
-  letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+  background:transparent;color:#0a0a0a;border:1px solid rgba(10,10,10,0.22);
+  padding:0.65rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;width:100%;
 }
 .btn-details:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.04);}
 
@@ -256,6 +271,29 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 .modal-price{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;}
 .modal-specs{list-style:none;font-size:0.82rem;color:#333;line-height:1.8;border-top:1px solid rgba(0,0,0,0.1);border-bottom:1px solid rgba(0,0,0,0.1);padding:0.9rem 0;}
 .modal-specs li::before{content:'— ';color:#0a0a0a;font-weight:700;}
+.modal-actions-stack{display:flex;flex-direction:column;gap:0.6rem;margin-top:auto;}
+
+/* BORSA / LISTA ORDINI DRAWER */
+.bag-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(5px);
+  z-index:550;display:none;justify-content:flex-end;
+}
+.bag-backdrop.open{display:flex;}
+.bag-drawer{
+  width:100%;max-width:420px;background:#f5f5f0;color:#0a0a0a;height:100%;
+  padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.2rem;overflow-y:auto;
+}
+.bag-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(10,10,10,0.14);padding-bottom:1rem;}
+.bag-head h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+.bag-close{background:#0a0a0a;color:#f5f5f0;border:none;width:32px;height:32px;cursor:pointer;font-size:1rem;}
+.bag-items{display:flex;flex-direction:column;gap:0.8rem;flex:1;}
+.bag-item{background:#fff;border:1px solid rgba(10,10,10,0.1);padding:0.9rem;display:flex;justify-content:space-between;align-items:center;gap:0.8rem;}
+.bag-item-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;}
+.bag-item-meta{font-size:0.75rem;color:#555;margin-top:0.15rem;}
+.bag-remove{background:transparent;border:1px solid rgba(10,10,10,0.22);color:#0a0a0a;padding:0.3rem 0.6rem;font-size:0.7rem;cursor:pointer;}
+.bag-remove:hover{background:#0a0a0a;color:#fff;}
+.bag-footer{border-top:1px solid rgba(10,10,10,0.14);padding-top:1rem;display:flex;flex-direction:column;gap:0.6rem;}
+.bag-total{display:flex;justify-content:space-between;font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;}
 
 /* TOAST NOTIFICATION */
 .toast{
@@ -273,6 +311,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 }
 @media(max-width:768px){
   nav{padding:0.9rem 1.5rem;}
+  .nav-right{gap:0.8rem;}
   .nav-links{display:none;flex-direction:column;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(10,10,10,0.98);align-items:center;justify-content:center;gap:2.5rem;z-index:200;}
   .nav-links.open{display:flex;}
   .nav-links a{font-size:1.1rem;}
@@ -318,16 +357,19 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
     <div class="nav-logo-badge">A//O</div>
     <span class="nav-logo-text">AXIS//ONE</span>
   </a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="index.html#chi-siamo">Chi siamo</a></li>
-    <li><a href="index.html?vista=fomo" target="_blank" rel="noopener">FOMO//2LIFE</a></li>
-    <li><a href="index.html?vista=raw" target="_blank" rel="noopener">RAW//2LIFE</a></li>
-    <li><a href="index.html?vista=zaini" target="_blank" rel="noopener">Zaini</a></li>
-    <li><a href="index.html#contatti">Contatti</a></li>
-  </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#chi-siamo">Chi siamo</a></li>
+      <li><a href="index.html?vista=fomo" target="_blank" rel="noopener">FOMO//2LIFE</a></li>
+      <li><a href="index.html?vista=raw" target="_blank" rel="noopener">RAW//2LIFE</a></li>
+      <li><a href="index.html?vista=zaini" target="_blank" rel="noopener">Zaini</a></li>
+      <li><a href="index.html#contatti">Contatti</a></li>
+    </ul>
+    <button type="button" class="bag-btn" onclick="openBag()">Borsa (<span id="bagCount">0</span>)</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </nav>
 
@@ -361,7 +403,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
         <p class="section-label" style="color:#666;">Drop Ricorrenti</p>
         <h2 class="drops-title">Felpe del Drop</h2>
       </div>
-      <p class="drops-tagline"><strong>Drop ricorrenti AXIS//ONE.</strong> Scegli variante e taglia: cliccando su ordina copieremo il riepilogo pronto da incollare in DM.</p>
+      <p class="drops-tagline"><strong>Drop ricorrenti AXIS//ONE.</strong> Scegli variante e taglia: puoi copiare subito il testo per il DM oppure mettere il capo nella borsa.</p>
     </div>
 
     <div class="shop-grid">
@@ -422,7 +464,10 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
           </div>
 
           <div class="product-actions">
-            <button class="btn-order" onclick="orderProduct('freedom')">Ordina in DM</button>
+            <div class="product-actions-row">
+              <button class="btn-order" onclick="orderProduct('freedom')">Copia testo DM</button>
+              <button class="btn-bag-add" onclick="addToBag('freedom')">Metti nella borsa</button>
+            </div>
             <button class="btn-details" onclick="openModal('freedom')">Dettagli</button>
           </div>
         </div>
@@ -468,7 +513,10 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
           </div>
 
           <div class="product-actions">
-            <button class="btn-order" onclick="orderProduct('prime')">Ordina in DM</button>
+            <div class="product-actions-row">
+              <button class="btn-order" onclick="orderProduct('prime')">Copia testo DM</button>
+              <button class="btn-bag-add" onclick="addToBag('prime')">Metti nella borsa</button>
+            </div>
             <button class="btn-details" onclick="openModal('prime')">Dettagli</button>
           </div>
         </div>
@@ -669,16 +717,38 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
         <li>Stampa frontale AXIS//ONE + maxi grafica posteriore</li>
         <li>Spedizione tracciata in tutta Italia in 24/48h</li>
       </ul>
-      <p style="font-size:0.78rem;color:#555;line-height:1.5;">Seleziona le tue preferenze direttamente dalla card e clicca su <strong>Ordina in DM</strong>: il messaggio verrà copiato in automatico e verrai reindirizzato sul nostro Instagram.</p>
-      <button class="btn-order" id="modalOrderBtn" style="margin-top:auto;">Ordina questo capo in DM</button>
+      <p style="font-size:0.78rem;color:#555;line-height:1.5;">Puoi copiare subito il testo per il DM oppure mettere questa variante nella borsa per ordinarla insieme ad altri capi.</p>
+      <div class="modal-actions-stack">
+        <button class="btn-order" id="modalOrderBtn">Copia testo per DM</button>
+        <button class="btn-bag-add" id="modalBagBtn">Metti nella borsa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BORSA / LISTA ORDINI -->
+<div class="bag-backdrop" id="bagBackdrop" onclick="closeBagOnBg(event)">
+  <div class="bag-drawer">
+    <div class="bag-head">
+      <h3>La tua borsa</h3>
+      <button type="button" class="bag-close" onclick="closeBag()">&#10005;</button>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-footer">
+      <div class="bag-total">
+        <span>Totale stimato</span>
+        <span id="bagTotal">€0,00</span>
+      </div>
+      <button type="button" class="btn-order" onclick="copyBagOrder()">Copia riepilogo borsa per DM</button>
+      <button type="button" class="btn-details" onclick="clearBag()">Svuota borsa</button>
     </div>
   </div>
 </div>
 
 <!-- TOAST NOTIFICATION -->
 <div class="toast" id="orderToast">
-  <strong>Riepilogo copiato!</strong>
-  <span id="toastText">Incolla il messaggio nella chat Instagram di @_axis.one_ per confermare l'ordine.</span>
+  <strong id="toastTitle">Fatto!</strong>
+  <span id="toastText">Azione completata.</span>
 </div>
 
 <script>
@@ -715,14 +785,27 @@ var productsState = {
     base: 'Bianca',
     gfx: 'Verde',
     size: 'L',
-    price: '€59,99'
+    price: 59.99,
+    priceText: '€59,99'
   },
   prime: {
     base: 'Bianca',
     size: 'L',
-    price: '€59,99'
+    price: 59.99,
+    priceText: '€59,99'
   }
 };
+
+var bagList = [];
+
+function showToast(title, text){
+  var toast = document.getElementById('orderToast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastText').textContent = text;
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4500);
+}
 
 function getFreedomBackImage(base, gfx){
   if(base === 'Nera'){
@@ -783,28 +866,108 @@ function selectSize(prodKey, val, btn){
   btn.classList.add('active');
 }
 
-function orderProduct(prodKey){
-  var msg = '';
+function buildSingleMessage(prodKey){
   if(prodKey === 'freedom'){
     var f = productsState.freedom;
-    msg = "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio FREEDOM " + f.base + "/" + f.gfx + "\n- Colore Felpa: " + f.base + "\n- Colore Grafica: " + f.gfx + "\n- Taglia: " + f.size + "\n- Prezzo: " + f.price;
-  } else {
-    var p = productsState.prime;
-    msg = "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base + "\n- Colore Felpa: " + p.base + "\n- Taglia: " + p.size + "\n- Prezzo: " + p.price;
+    return "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio FREEDOM " + f.base + "/" + f.gfx + "\n- Colore Felpa: " + f.base + "\n- Colore Grafica: " + f.gfx + "\n- Taglia: " + f.size + "\n- Prezzo: " + f.priceText;
   }
+  var p = productsState.prime;
+  return "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base + "\n- Colore Felpa: " + p.base + "\n- Taglia: " + p.size + "\n- Prezzo: " + p.priceText;
+}
 
+function copyTextSafe(txt){
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(msg).catch(function(){});
+    navigator.clipboard.writeText(txt).catch(function(){});
   }
+}
 
-  var toast = document.getElementById('orderToast');
-  document.getElementById('toastText').textContent = "Dettagli copiati! Stiamo aprendo Instagram @_axis.one_: incolla il messaggio in DM.";
-  toast.classList.add('show');
-  setTimeout(function(){ toast.classList.remove('show'); }, 5000);
-
+function orderProduct(prodKey){
+  var msg = buildSingleMessage(prodKey);
+  copyTextSafe(msg);
+  showToast("Testo per DM copiato!", "Incolla il messaggio in DM su @_axis.one_. Stiamo aprendo Instagram...");
   setTimeout(function(){
     window.open('https://instagram.com/_axis.one_', '_blank');
   }, 900);
+}
+
+function addToBag(prodKey){
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    bagList.push({
+      name: 'Hoodie FREEDOM ' + f.base + '/' + f.gfx,
+      meta: 'Base ' + f.base + ' · Grafica ' + f.gfx + ' · Taglia ' + f.size,
+      price: f.price
+    });
+  } else {
+    var p = productsState.prime;
+    bagList.push({
+      name: "Hoodie I'M IN PRIME " + p.base,
+      meta: 'Base ' + p.base + ' · Taglia ' + p.size,
+      price: p.price
+    });
+  }
+  renderBag();
+  showToast("Messo nella borsa!", "Capo aggiunto alla tua lista ordini.");
+}
+
+function removeFromBag(index){
+  bagList.splice(index, 1);
+  renderBag();
+}
+
+function clearBag(){
+  bagList = [];
+  renderBag();
+}
+
+function renderBag(){
+  document.getElementById('bagCount').textContent = bagList.length;
+  var wrap = document.getElementById('bagItems');
+  var totalEl = document.getElementById('bagTotal');
+  if(!bagList.length){
+    wrap.innerHTML = '<p style="font-size:0.84rem;color:#666;">La borsa è vuota. Scegli una felpa e clicca su "Metti nella borsa".</p>';
+    totalEl.textContent = '€0,00';
+    return;
+  }
+  var sum = 0;
+  wrap.innerHTML = bagList.map(function(item, idx){
+    sum += item.price;
+    return '<div class="bag-item">' +
+      '<div><div class="bag-item-title">' + item.name + '</div>' +
+      '<div class="bag-item-meta">' + item.meta + ' — €' + item.price.toFixed(2).replace('.', ',') + '</div></div>' +
+      '<button type="button" class="bag-remove" onclick="removeFromBag(' + idx + ')">Rimuovi</button>' +
+    '</div>';
+  }).join('');
+  totalEl.textContent = '€' + sum.toFixed(2).replace('.', ',');
+}
+
+function copyBagOrder(){
+  if(!bagList.length){
+    showToast("Borsa vuota", "Aggiungi almeno un capo prima di copiare il riepilogo.");
+    return;
+  }
+  var sum = bagList.reduce(function(acc, el){ return acc + el.price; }, 0);
+  var lines = ["Ciao AXIS//ONE! Vorrei ordinare questi capi:"];
+  bagList.forEach(function(el, i){
+    lines.push((i + 1) + ") " + el.name + " (" + el.meta + ") - €" + el.price.toFixed(2).replace('.', ','));
+  });
+  lines.push("Totale stimato: €" + sum.toFixed(2).replace('.', ','));
+  copyTextSafe(lines.join("\n"));
+  showToast("Riepilogo borsa copiato!", "Incolla la lista in DM su @_axis.one_.");
+  setTimeout(function(){
+    window.open('https://instagram.com/_axis.one_', '_blank');
+  }, 900);
+}
+
+function openBag(){
+  renderBag();
+  document.getElementById('bagBackdrop').classList.add('open');
+}
+function closeBag(){
+  document.getElementById('bagBackdrop').classList.remove('open');
+}
+function closeBagOnBg(e){
+  if(e.target.id === 'bagBackdrop') closeBag();
 }
 
 function openModal(prodKey){
@@ -813,6 +976,7 @@ function openModal(prodKey){
   var thumbs = document.getElementById('modalThumbs');
   var title = document.getElementById('modalTitle');
   var orderBtn = document.getElementById('modalOrderBtn');
+  var bagBtn = document.getElementById('modalBagBtn');
 
   thumbs.innerHTML = '';
   var images = [];
@@ -843,6 +1007,12 @@ function openModal(prodKey){
   orderBtn.onclick = function(){
     closeModal();
     orderProduct(prodKey);
+  };
+
+  bagBtn.onclick = function(){
+    addToBag(prodKey);
+    closeModal();
+    openBag();
   };
 
   modal.classList.add('open');
@@ -899,6 +1069,7 @@ function resetProgress(){
   },50);
 }
 
+renderBag();
 resetProgress();
 </script>
 </body>
