@@ -16,6 +16,8 @@
   --rust:#8B3A1A;
   --rust-light:#C4501E;
   --military:#3A4A2A;
+  --xmas-red:#b91c1c;
+  --xmas-red-dark:#7f1d1d;
 }
 html{scroll-behavior:smooth;}
 body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
@@ -61,7 +63,8 @@ nav{
 section{min-height:100vh;position:relative;}
 
 /* MODALITA' SCHEDA DEDICATA */
-body.dedicated-view .home-view{display:none !important;}
+body.dedicated-view .home-view,
+body.dedicated-view .xmas-popup-backdrop{display:none !important;}
 .dedicated-page{display:none;min-height:100vh;padding-top:95px;}
 body.dedicated-view .dedicated-page.active{display:flex;}
 
@@ -94,11 +97,146 @@ body.dedicated-view .dedicated-page.active{display:flex;}
 .home-scroll{position:absolute;right:3rem;top:50%;transform:translateY(-50%) rotate(90deg);font-size:0.65rem;letter-spacing:0.25em;color:rgba(245,245,240,0.3);text-transform:uppercase;}
 
 /* DROP RICORRENTI IN HOME */
-.drops-block{background:#f5f5f0;color:#0a0a0a;padding:5.5rem 3rem;}
+.drops-block{background:#f5f5f0;color:#0a0a0a;padding:5.5rem 3rem;position:relative;}
 .drops-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;border-bottom:1px solid rgba(10,10,10,0.12);padding-bottom:1.8rem;}
 .drops-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.6rem,6vw,5rem);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:#0a0a0a;line-height:0.9;}
 .drops-tagline{max-width:430px;font-size:0.9rem;line-height:1.6;color:#444;}
 .drops-tagline strong{color:#0a0a0a;font-weight:600;}
+
+/* BANNER PUBBLICITARIO STILE SUBITO (SOTTO GLI ANNUNCI, SCAVALCABILE MENTRE SCORRI) */
+.subito-xmas-banner{
+  margin:2.5rem 0;
+  background:linear-gradient(120deg, var(--xmas-red-dark) 0%, var(--xmas-red) 55%, #dc2626 100%);
+  color:#ffffff;
+  border:2px solid #0a0a0a;
+  padding:1.8rem 2.2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,0.22);
+}
+.subito-xmas-tag{
+  display:inline-block;
+  background:#ffffff;
+  color:var(--xmas-red-dark);
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:0.25rem 0.65rem;
+  margin-bottom:0.55rem;
+}
+.subito-xmas-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(1.7rem, 3.6vw, 2.7rem);
+  font-weight:700;
+  text-transform:uppercase;
+  line-height:0.98;
+  letter-spacing:0.03em;
+}
+.subito-xmas-sub{
+  font-size:0.86rem;
+  color:rgba(255,255,255,0.9);
+  margin-top:0.45rem;
+  max-width:520px;
+}
+.subito-xmas-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;}
+.subito-xmas-btn{
+  background:#ffffff;
+  color:var(--xmas-red-dark);
+  border:1px solid #ffffff;
+  padding:0.75rem 1.35rem;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.84rem;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.subito-xmas-btn:hover{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a;}
+.subito-xmas-hide{
+  background:transparent;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.45);
+  padding:0.72rem 1rem;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.76rem;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.subito-xmas-hide:hover{border-color:#ffffff;background:rgba(0,0,0,0.18);}
+
+/* POP-UP NATALIZIO IN SOVRAPPOSIZIONE */
+.xmas-popup-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.72);
+  backdrop-filter:blur(5px);
+  z-index:520;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:1.2rem;
+}
+.xmas-popup-backdrop.open{display:flex;}
+.xmas-popup-card{
+  width:100%;
+  max-width:460px;
+  background:linear-gradient(160deg, var(--xmas-red-dark) 0%, var(--xmas-red) 100%);
+  color:#ffffff;
+  border:2px solid #ffffff;
+  padding:2.2rem 1.8rem;
+  position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,0.55);
+}
+.xmas-popup-close{
+  position:absolute;
+  top:0.85rem;
+  right:0.85rem;
+  width:32px;
+  height:32px;
+  background:#0a0a0a;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.4);
+  cursor:pointer;
+  font-size:1rem;
+}
+.xmas-popup-badge{
+  display:inline-block;
+  background:#0a0a0a;
+  color:#ffffff;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  padding:0.25rem 0.65rem;
+  margin-bottom:0.8rem;
+}
+.xmas-popup-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:2.3rem;
+  font-weight:700;
+  line-height:0.95;
+  text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.xmas-popup-text{
+  font-size:0.9rem;
+  line-height:1.65;
+  color:rgba(255,255,255,0.92);
+  margin-bottom:1.5rem;
+}
+.xmas-popup-btns{display:flex;gap:0.7rem;flex-wrap:wrap;}
 
 /* CHI SIAMO */
 #chi-siamo{background:#0d0d0d;display:flex;flex-direction:column;justify-content:center;}
@@ -118,8 +256,8 @@ body.dedicated-view .dedicated-page.active{display:flex;}
 .team-role{font-size:0.74rem;color:var(--muted);letter-spacing:0.06em;margin-top:0.2rem;line-height:1.4;}
 
 /* PRODUCT CARDS GRID */
-.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;}
-.product-card{background:#ffffff;border:1px solid rgba(10,10,10,0.08);display:flex;flex-direction:column;transition:transform 0.25s,box-shadow 0.25s;}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;position:relative;z-index:2;}
+.product-card{background:#ffffff;border:1px solid rgba(10,10,10,0.08);display:flex;flex-direction:column;transition:transform 0.25s,box-shadow 0.25s;position:relative;z-index:2;}
 .product-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,0.08);}
 .product-media{position:relative;aspect-ratio:1/1;background:#f8f8f8;overflow:hidden;cursor:pointer;}
 .product-media img{width:100%;height:100%;object-fit:contain;padding:1.5rem;transition:opacity 0.35s ease,transform 0.4s ease;}
@@ -373,6 +511,20 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </nav>
 
+<!-- POP-UP NATALIZIO -->
+<div class="xmas-popup-backdrop" id="xmasPopup" onclick="closeXmasPopupOnBg(event)">
+  <div class="xmas-popup-card">
+    <button type="button" class="xmas-popup-close" onclick="closeXmasPopup()" aria-label="Chiudi pop-up">&#10005;</button>
+    <span class="xmas-popup-badge">Speciale Dicembre — AXIS//ONE</span>
+    <h3 class="xmas-popup-title">Preparati agli sconti natalizi</h3>
+    <p class="xmas-popup-text">Sta arrivando il periodo delle feste con selezioni dedicate, combo e novità su <strong>FOMO//2LIFE</strong> e <strong>RAW//2LIFE</strong>. Dai un'occhiata ai drop attivi o scrivi in DM per non perderti nulla.</p>
+    <div class="xmas-popup-btns">
+      <a href="#drop-ricorrenti" class="subito-xmas-btn" onclick="closeXmasPopup()">Vai ai drop</a>
+      <button type="button" class="subito-xmas-hide" onclick="closeXmasPopup()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
 <!-- HOME + DROP RICORRENTI -->
 <section id="home" class="home-view">
   <div class="home-hero">
@@ -523,6 +675,20 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
       </div>
 
     </div>
+
+    <!-- BANNER PUBBLICITARIO ROSSO STILE SUBITO TRA GLI ANNUNCI -->
+    <div class="subito-xmas-banner" id="subitoXmasBanner">
+      <div>
+        <span class="subito-xmas-tag">Promo Stagionale • AXIS//ONE</span>
+        <h3 class="subito-xmas-title">Preparati agli sconti natalizi</h3>
+        <p class="subito-xmas-sub">Nuove offerte e drop in arrivo per le feste. Continua a scorrere per vedere tutti i capi o apri il box natalizio.</p>
+      </div>
+      <div class="subito-xmas-actions">
+        <button type="button" class="subito-xmas-btn" onclick="openXmasPopup()">Apri box natalizio</button>
+        <button type="button" class="subito-xmas-hide" onclick="hideSubitoBanner()">Nascondi</button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -768,8 +934,28 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
       };
       document.title = labels[vista] || 'AXIS//ONE';
     }
+  } else {
+    setTimeout(function(){
+      openXmasPopup();
+    }, 650);
   }
 })();
+
+function openXmasPopup(){
+  var el = document.getElementById('xmasPopup');
+  if(el) el.classList.add('open');
+}
+function closeXmasPopup(){
+  var el = document.getElementById('xmasPopup');
+  if(el) el.classList.remove('open');
+}
+function closeXmasPopupOnBg(e){
+  if(e.target.id === 'xmasPopup') closeXmasPopup();
+}
+function hideSubitoBanner(){
+  var b = document.getElementById('subitoXmasBanner');
+  if(b) b.style.display = 'none';
+}
 
 function toggleMenu(){
   document.getElementById('navLinks').classList.toggle('open');
