@@ -103,7 +103,7 @@ body.dedicated-view .dedicated-page.active{display:flex;}
 .drops-tagline{max-width:430px;font-size:0.9rem;line-height:1.6;color:#444;}
 .drops-tagline strong{color:#0a0a0a;font-weight:600;}
 
-/* BANNER PUBBLICITARIO STILE SUBITO (SOTTO GLI ANNUNCI, SCAVALCABILE MENTRE SCORRI) */
+/* BANNER PUBBLICITARIO STILE SUBITO */
 .subito-xmas-banner{
   margin:2.5rem 0;
   background:linear-gradient(120deg, var(--xmas-red-dark) 0%, var(--xmas-red) 55%, #dc2626 100%);
@@ -175,7 +175,7 @@ body.dedicated-view .dedicated-page.active{display:flex;}
 }
 .subito-xmas-hide:hover{border-color:#ffffff;background:rgba(0,0,0,0.18);}
 
-/* POP-UP NATALIZIO IN SOVRAPPOSIZIONE */
+/* POP-UP NATALIZIO */
 .xmas-popup-backdrop{
   position:fixed;
   inset:0;
@@ -411,26 +411,40 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 .modal-specs li::before{content:'— ';color:#0a0a0a;font-weight:700;}
 .modal-actions-stack{display:flex;flex-direction:column;gap:0.6rem;margin-top:auto;}
 
-/* BORSA / LISTA ORDINI DRAWER */
+/* CARRELLO E-COMMERCE DRAWER */
 .bag-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(5px);
   z-index:550;display:none;justify-content:flex-end;
 }
 .bag-backdrop.open{display:flex;}
 .bag-drawer{
-  width:100%;max-width:420px;background:#f5f5f0;color:#0a0a0a;height:100%;
-  padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.2rem;overflow-y:auto;
+  width:100%;max-width:440px;background:#f5f5f0;color:#0a0a0a;height:100%;
+  padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.1rem;overflow-y:auto;
 }
 .bag-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(10,10,10,0.14);padding-bottom:1rem;}
 .bag-head h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
 .bag-close{background:#0a0a0a;color:#f5f5f0;border:none;width:32px;height:32px;cursor:pointer;font-size:1rem;}
-.bag-items{display:flex;flex-direction:column;gap:0.8rem;flex:1;}
-.bag-item{background:#fff;border:1px solid rgba(10,10,10,0.1);padding:0.9rem;display:flex;justify-content:space-between;align-items:center;gap:0.8rem;}
+.bag-items{display:flex;flex-direction:column;gap:0.75rem;}
+.bag-item{background:#fff;border:1px solid rgba(10,10,10,0.1);padding:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;}
 .bag-item-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;}
-.bag-item-meta{font-size:0.75rem;color:#555;margin-top:0.15rem;}
-.bag-remove{background:transparent;border:1px solid rgba(10,10,10,0.22);color:#0a0a0a;padding:0.3rem 0.6rem;font-size:0.7rem;cursor:pointer;}
+.bag-item-meta{font-size:0.74rem;color:#555;margin-top:0.15rem;}
+.bag-qty-box{display:flex;align-items:center;gap:0.35rem;}
+.qty-btn{width:24px;height:24px;border:1px solid rgba(10,10,10,0.25);background:#f5f5f0;color:#0a0a0a;font-weight:700;cursor:pointer;}
+.qty-val{font-size:0.8rem;font-weight:700;min-width:16px;text-align:center;}
+.bag-remove{background:transparent;border:1px solid rgba(10,10,10,0.22);color:#0a0a0a;padding:0.25rem 0.5rem;font-size:0.68rem;cursor:pointer;}
 .bag-remove:hover{background:#0a0a0a;color:#fff;}
-.bag-footer{border-top:1px solid rgba(10,10,10,0.14);padding-top:1rem;display:flex;flex-direction:column;gap:0.6rem;}
+
+.payment-box{background:#ffffff;border:1px solid rgba(10,10,10,0.14);padding:0.95rem;display:flex;flex-direction:column;gap:0.55rem;}
+.payment-label{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#444;}
+.payment-select{width:100%;padding:0.55rem 0.65rem;border:1px solid rgba(10,10,10,0.25);background:#f5f5f0;color:#0a0a0a;font-family:'Space Grotesk',sans-serif;font-size:0.8rem;}
+.payment-info{font-size:0.76rem;color:#333;line-height:1.5;background:#f5f5f0;padding:0.65rem;border-left:2px solid #0a0a0a;}
+.payment-link-btn{
+  display:inline-block;margin-top:0.45rem;background:#0a0a0a;color:#f5f5f0;text-decoration:none;
+  padding:0.45rem 0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.76rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+
+.bag-footer{border-top:1px solid rgba(10,10,10,0.14);padding-top:1rem;display:flex;flex-direction:column;gap:0.55rem;margin-top:auto;}
 .bag-total{display:flex;justify-content:space-between;font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;}
 
 /* TOAST NOTIFICATION */
@@ -575,7 +589,6 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
           </div>
           <p class="product-sub">Stampa frontale minimal <strong>AXIS//ONE</strong> e maxi grafica posteriore <strong>FREEDOM</strong>. Disponibile su base Bianca o Nera con 3 colorazioni grafica.</p>
 
-          <!-- Selettore Colore Felpa (Base) -->
           <div class="selector-group">
             <div class="selector-label">Colore Felpa (Base): <span id="freedom-base-label">Bianca</span></div>
             <div class="pill-row" id="freedom-base-pills">
@@ -588,7 +601,6 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
             </div>
           </div>
 
-          <!-- Selettore Colore Grafica -->
           <div class="selector-group">
             <div class="selector-label">Colore Grafica: <span id="freedom-gfx-label">Verde</span></div>
             <div class="pill-row" id="freedom-gfx-pills">
@@ -604,7 +616,6 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
             </div>
           </div>
 
-          <!-- Selettore Taglia -->
           <div class="selector-group">
             <div class="selector-label">Taglia: <span id="freedom-size-label">L</span></div>
             <div class="pill-row" id="freedom-size-pills">
@@ -640,7 +651,6 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
           </div>
           <p class="product-sub">Logo centrale <strong>AXIS//ONE</strong> sul petto e grafica posteriore <strong>I'M IN PRIME</strong> con dettagli metallizzati e firma <em>-ALIFE-</em>.</p>
 
-          <!-- Selettore Colore Felpa (Base) -->
           <div class="selector-group">
             <div class="selector-label">Colore Felpa (Base): <span id="prime-base-label">Bianca</span></div>
             <div class="pill-row">
@@ -653,7 +663,6 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
             </div>
           </div>
 
-          <!-- Selettore Taglia -->
           <div class="selector-group">
             <div class="selector-label">Taglia: <span id="prime-size-label">L</span></div>
             <div class="pill-row">
@@ -676,7 +685,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 
     </div>
 
-    <!-- BANNER PUBBLICITARIO ROSSO STILE SUBITO TRA GLI ANNUNCI -->
+    <!-- BANNER PUBBLICITARIO ROSSO STILE SUBITO -->
     <div class="subito-xmas-banner" id="subitoXmasBanner">
       <div>
         <span class="subito-xmas-tag">Promo Stagionale • AXIS//ONE</span>
@@ -722,7 +731,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- PAGINA DEDICATA: FOMO//2LIFE (NUOVA SCHEDA STESSO SITO) -->
+<!-- PAGINA DEDICATA: FOMO//2LIFE -->
 <section id="fomo" class="dedicated-page">
   <div class="fomo-inner">
     <a href="index.html" class="back-home-link light">← Torna alla Home</a>
@@ -753,7 +762,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- PAGINA DEDICATA: RAW//2LIFE (NUOVA SCHEDA STESSO SITO) -->
+<!-- PAGINA DEDICATA: RAW//2LIFE -->
 <section id="raw" class="dedicated-page">
   <div class="raw-inner">
     <a href="index.html" class="back-home-link">← Torna alla Home</a>
@@ -778,7 +787,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- PAGINA DEDICATA: I NOSTRI ZAINI (NUOVA SCHEDA STESSO SITO) -->
+<!-- PAGINA DEDICATA: I NOSTRI ZAINI -->
 <section id="zaini" class="dedicated-page">
   <div class="zaini-inner">
     <a href="index.html" class="back-home-link">← Torna alla Home</a>
@@ -892,21 +901,32 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </div>
 
-<!-- BORSA / LISTA ORDINI -->
+<!-- BORSA / CARRELLO E-COMMERCE -->
 <div class="bag-backdrop" id="bagBackdrop" onclick="closeBagOnBg(event)">
   <div class="bag-drawer">
     <div class="bag-head">
-      <h3>La tua borsa</h3>
+      <h3>Carrello / Borsa</h3>
       <button type="button" class="bag-close" onclick="closeBag()">&#10005;</button>
     </div>
+
     <div class="bag-items" id="bagItems"></div>
+
+    <div class="payment-box">
+      <label class="payment-label" for="paymentMethod">Metodo di pagamento</label>
+      <select class="payment-select" id="paymentMethod" onchange="updatePaymentBox()">
+        <option value="Link Revolut">Disponibile pagamento tramite link Revolut</option>
+        <option value="Conferma in DM">Conferma e accordo in DM (@_axis.one_)</option>
+      </select>
+      <div class="payment-info" id="paymentInfo"></div>
+    </div>
+
     <div class="bag-footer">
       <div class="bag-total">
-        <span>Totale stimato</span>
+        <span>Totale carrello</span>
         <span id="bagTotal">€0,00</span>
       </div>
-      <button type="button" class="btn-order" onclick="copyBagOrder()">Copia riepilogo borsa per DM</button>
-      <button type="button" class="btn-details" onclick="clearBag()">Svuota borsa</button>
+      <button type="button" class="btn-order" onclick="copyBagOrder()">Copia riepilogo ordine per DM</button>
+      <button type="button" class="btn-details" onclick="clearBag()">Svuota carrello</button>
     </div>
   </div>
 </div>
@@ -918,6 +938,13 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </div>
 
 <script>
+// INSERISCI QUI IL TUO LINK REVOLUT NEL TUO FILE LOCALE
+var AXIS_PAYMENT_CONFIG = {
+  intestatario: "AXIS//ONE",
+  revolutLink: "INSERISCI_QUI_IL_TUO_LINK_REVOLUT",
+  revolutTag: "@_axis.one_"
+};
+
 (function(){
   var params = new URLSearchParams(window.location.search);
   var vista = params.get('vista');
@@ -1077,23 +1104,43 @@ function orderProduct(prodKey){
 }
 
 function addToBag(prodKey){
+  var item;
   if(prodKey === 'freedom'){
     var f = productsState.freedom;
-    bagList.push({
+    item = {
+      key: 'freedom-' + f.base + '-' + f.gfx + '-' + f.size,
       name: 'Hoodie FREEDOM ' + f.base + '/' + f.gfx,
       meta: 'Base ' + f.base + ' · Grafica ' + f.gfx + ' · Taglia ' + f.size,
-      price: f.price
-    });
+      price: f.price,
+      qty: 1
+    };
   } else {
     var p = productsState.prime;
-    bagList.push({
+    item = {
+      key: 'prime-' + p.base + '-' + p.size,
       name: "Hoodie I'M IN PRIME " + p.base,
       meta: 'Base ' + p.base + ' · Taglia ' + p.size,
-      price: p.price
-    });
+      price: p.price,
+      qty: 1
+    };
+  }
+  var existing = bagList.find(function(x){ return x.key === item.key; });
+  if(existing){
+    existing.qty += 1;
+  } else {
+    bagList.push(item);
   }
   renderBag();
-  showToast("Messo nella borsa!", "Capo aggiunto alla tua lista ordini.");
+  showToast("Messo nel carrello!", "Capo aggiunto alla tua borsa/carrello.");
+}
+
+function changeQty(index, delta){
+  if(!bagList[index]) return;
+  bagList[index].qty += delta;
+  if(bagList[index].qty <= 0){
+    bagList.splice(index, 1);
+  }
+  renderBag();
 }
 
 function removeFromBag(index){
@@ -1106,22 +1153,50 @@ function clearBag(){
   renderBag();
 }
 
+function hasValidRevolutLink(){
+  return AXIS_PAYMENT_CONFIG.revolutLink &&
+    AXIS_PAYMENT_CONFIG.revolutLink !== "INSERISCI_QUI_IL_TUO_LINK_REVOLUT" &&
+    (AXIS_PAYMENT_CONFIG.revolutLink.indexOf("http://") === 0 || AXIS_PAYMENT_CONFIG.revolutLink.indexOf("https://") === 0);
+}
+
+function updatePaymentBox(){
+  var method = document.getElementById('paymentMethod').value;
+  var box = document.getElementById('paymentInfo');
+  if(method === 'Link Revolut'){
+    if(hasValidRevolutLink()){
+      box.innerHTML = '<strong>Pagamento tramite link Revolut:</strong> disponibile su <em>' + AXIS_PAYMENT_CONFIG.intestatario + '</em>.<br>' +
+        '<a href="' + AXIS_PAYMENT_CONFIG.revolutLink + '" target="_blank" rel="noopener" class="payment-link-btn">Apri link Revolut</a>';
+    } else {
+      box.innerHTML = '<strong>Pagamento tramite link Revolut:</strong> disponibile. Inserisci il tuo link reale in <code>AXIS_PAYMENT_CONFIG.revolutLink</code> nel codice locale per attivare il bottone diretto.';
+    }
+  } else {
+    box.innerHTML = '<strong>Conferma in DM:</strong> invia il riepilogo ordine su Instagram <em>@_axis.one_</em> per concordare i dettagli.';
+  }
+}
+
 function renderBag(){
-  document.getElementById('bagCount').textContent = bagList.length;
+  var totalQty = bagList.reduce(function(acc, el){ return acc + el.qty; }, 0);
+  document.getElementById('bagCount').textContent = totalQty;
   var wrap = document.getElementById('bagItems');
   var totalEl = document.getElementById('bagTotal');
   if(!bagList.length){
-    wrap.innerHTML = '<p style="font-size:0.84rem;color:#666;">La borsa è vuota. Scegli una felpa e clicca su "Metti nella borsa".</p>';
+    wrap.innerHTML = '<p style="font-size:0.84rem;color:#666;">Il carrello è vuoto. Scegli una felpa e clicca su "Metti nella borsa".</p>';
     totalEl.textContent = '€0,00';
     return;
   }
   var sum = 0;
   wrap.innerHTML = bagList.map(function(item, idx){
-    sum += item.price;
+    var lineSum = item.price * item.qty;
+    sum += lineSum;
     return '<div class="bag-item">' +
       '<div><div class="bag-item-title">' + item.name + '</div>' +
-      '<div class="bag-item-meta">' + item.meta + ' — €' + item.price.toFixed(2).replace('.', ',') + '</div></div>' +
-      '<button type="button" class="bag-remove" onclick="removeFromBag(' + idx + ')">Rimuovi</button>' +
+      '<div class="bag-item-meta">' + item.meta + ' — €' + lineSum.toFixed(2).replace('.', ',') + '</div></div>' +
+      '<div class="bag-qty-box">' +
+        '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button>' +
+        '<span class="qty-val">' + item.qty + '</span>' +
+        '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', 1)">+</button>' +
+        '<button type="button" class="bag-remove" onclick="removeFromBag(' + idx + ')">✕</button>' +
+      '</div>' +
     '</div>';
   }).join('');
   totalEl.textContent = '€' + sum.toFixed(2).replace('.', ',');
@@ -1129,17 +1204,23 @@ function renderBag(){
 
 function copyBagOrder(){
   if(!bagList.length){
-    showToast("Borsa vuota", "Aggiungi almeno un capo prima di copiare il riepilogo.");
+    showToast("Carrello vuoto", "Aggiungi almeno un capo prima di copiare il riepilogo.");
     return;
   }
-  var sum = bagList.reduce(function(acc, el){ return acc + el.price; }, 0);
+  var method = document.getElementById('paymentMethod').value;
+  var sum = bagList.reduce(function(acc, el){ return acc + (el.price * el.qty); }, 0);
   var lines = ["Ciao AXIS//ONE! Vorrei ordinare questi capi:"];
   bagList.forEach(function(el, i){
-    lines.push((i + 1) + ") " + el.name + " (" + el.meta + ") - €" + el.price.toFixed(2).replace('.', ','));
+    var lineTotal = el.price * el.qty;
+    lines.push((i + 1) + ") " + el.qty + "x " + el.name + " (" + el.meta + ") - €" + lineTotal.toFixed(2).replace('.', ','));
   });
-  lines.push("Totale stimato: €" + sum.toFixed(2).replace('.', ','));
+  lines.push("Modalità: " + method);
+  if(method === 'Link Revolut' && hasValidRevolutLink()){
+    lines.push("Link Revolut: " + AXIS_PAYMENT_CONFIG.revolutLink);
+  }
+  lines.push("Totale: €" + sum.toFixed(2).replace('.', ','));
   copyTextSafe(lines.join("\n"));
-  showToast("Riepilogo borsa copiato!", "Incolla la lista in DM su @_axis.one_.");
+  showToast("Riepilogo copiato!", "Incolla l'ordine in DM su @_axis.one_.");
   setTimeout(function(){
     window.open('https://instagram.com/_axis.one_', '_blank');
   }, 900);
@@ -1147,6 +1228,7 @@ function copyBagOrder(){
 
 function openBag(){
   renderBag();
+  updatePaymentBox();
   document.getElementById('bagBackdrop').classList.add('open');
 }
 function closeBag(){
@@ -1256,6 +1338,7 @@ function resetProgress(){
 }
 
 renderBag();
+updatePaymentBox();
 resetProgress();
 </script>
 </body>
