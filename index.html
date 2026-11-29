@@ -208,7 +208,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 .footer-brand{font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.3);text-transform:uppercase;}
 .footer-copy{font-size:0.7rem;letter-spacing:0.1em;color:rgba(255,255,255,0.2);}
 
-/* QUICK VIEW MODAL */
+/* QUICK VIEW PRODUCT MODAL */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
   z-index:500;display:none;align-items:center;justify-content:center;padding:1.5rem;
@@ -680,6 +680,10 @@ function getFreedomBackImage(base, gfx){
   return 'hoodie-freedom-white-green.jpeg';
 }
 
+function getPrimeBackImage(base){
+  return base === 'Nera' ? 'hoodie-prime-black.jpeg' : 'hoodie-prime-white.jpeg';
+}
+
 function getFrontImage(base){
   return base === 'Nera' ? 'hoodie-front-black.jpeg' : 'hoodie-front-white.jpeg';
 }
@@ -713,6 +717,7 @@ function selectPrimeBase(val, btn){
   btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('prime-title').textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + val;
+  document.getElementById('prime-img-back').src = getPrimeBackImage(val);
   document.getElementById('prime-img-front').src = getFrontImage(val);
 }
 
@@ -764,7 +769,7 @@ function openModal(prodKey){
   } else {
     var p = productsState.prime;
     title.textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base;
-    images = ['hoodie-prime-white.jpeg', getFrontImage(p.base)];
+    images = [getPrimeBackImage(p.base), getFrontImage(p.base)];
   }
 
   mainImg.src = images[0];
