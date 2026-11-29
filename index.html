@@ -379,8 +379,8 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
       <div class="product-card" id="card-freedom">
         <div class="product-media" onclick="openModal('freedom')">
           <span class="product-badge">6 Varianti</span>
-          <img src="hoodie-freedom-white-green.jpeg" alt="Hoodie FREEDOM Retro" class="img-back">
-          <img src="hoodie-front-white.jpeg" alt="Hoodie FREEDOM Fronte" class="img-front">
+          <img src="hoodie-freedom-white-green.jpeg" alt="Hoodie FREEDOM Retro" class="img-back" id="freedom-img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie FREEDOM Fronte" class="img-front" id="freedom-img-front">
           <span class="product-hover-hint">Passa sopra per il fronte</span>
         </div>
         <div class="product-info">
@@ -441,8 +441,8 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
       <div class="product-card" id="card-prime">
         <div class="product-media" onclick="openModal('prime')">
           <span class="product-badge">Limited Drop</span>
-          <img src="hoodie-prime-white.jpeg" alt="Hoodie I'M IN PRIME Retro" class="img-back">
-          <img src="hoodie-front-white.jpeg" alt="Hoodie I'M IN PRIME Fronte" class="img-front">
+          <img src="hoodie-prime-white.jpeg" alt="Hoodie I'M IN PRIME Retro" class="img-back" id="prime-img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie I'M IN PRIME Fronte" class="img-front" id="prime-img-front">
           <span class="product-hover-hint">Passa sopra per il fronte</span>
         </div>
         <div class="product-info">
@@ -669,10 +669,24 @@ var productsState = {
   }
 };
 
-function updateFreedomTitle(){
+function getFreedomBackImage(base, gfx){
+  if(base === 'Nera'){
+    if(gfx === 'Viola') return 'hoodie-freedom-black-purple.jpeg';
+    if(gfx === 'Azzurra') return 'hoodie-freedom-black-blue.jpeg';
+    return 'hoodie-freedom-black-green.jpeg';
+  }
+  return 'hoodie-freedom-white-green.jpeg';
+}
+
+function getFrontImage(base){
+  return base === 'Nera' ? 'hoodie-front-black.jpeg' : 'hoodie-front-white.jpeg';
+}
+
+function updateFreedomUI(){
   var s = productsState.freedom;
-  var fullTitle = 'Hoodie Unisex con Cappuccio FREEDOM ' + s.base + '/' + s.gfx;
-  document.getElementById('freedom-title').textContent = fullTitle;
+  document.getElementById('freedom-title').textContent = 'Hoodie Unisex con Cappuccio FREEDOM ' + s.base + '/' + s.gfx;
+  document.getElementById('freedom-img-back').src = getFreedomBackImage(s.base, s.gfx);
+  document.getElementById('freedom-img-front').src = getFrontImage(s.base);
 }
 
 function selectFreedomBase(val, btn){
@@ -680,7 +694,7 @@ function selectFreedomBase(val, btn){
   document.getElementById('freedom-base-label').textContent = val;
   btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  updateFreedomTitle();
+  updateFreedomUI();
 }
 
 function selectFreedomGfx(val, btn){
@@ -688,7 +702,7 @@ function selectFreedomGfx(val, btn){
   document.getElementById('freedom-gfx-label').textContent = val;
   btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  updateFreedomTitle();
+  updateFreedomUI();
 }
 
 function selectPrimeBase(val, btn){
@@ -697,6 +711,7 @@ function selectPrimeBase(val, btn){
   btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('prime-title').textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + val;
+  document.getElementById('prime-img-front').src = getFrontImage(val);
 }
 
 function selectSize(prodKey, val, btn){
@@ -743,11 +758,11 @@ function openModal(prodKey){
   if(prodKey === 'freedom'){
     var f = productsState.freedom;
     title.textContent = 'Hoodie Unisex con Cappuccio FREEDOM ' + f.base + '/' + f.gfx;
-    images = ['hoodie-freedom-white-green.jpeg', 'hoodie-front-white.jpeg'];
+    images = [getFreedomBackImage(f.base, f.gfx), getFrontImage(f.base)];
   } else {
     var p = productsState.prime;
     title.textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base;
-    images = ['hoodie-prime-white.jpeg', 'hoodie-front-white.jpeg'];
+    images = ['hoodie-prime-white.jpeg', getFrontImage(p.base)];
   }
 
   mainImg.src = images[0];
