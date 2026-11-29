@@ -45,24 +45,26 @@ nav{
 .nav-logo-badge{width:32px;height:32px;border:1.5px solid var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;color:var(--white);}
 .nav-links{display:flex;gap:2rem;list-style:none;}
 .nav-links a{color:rgba(245,245,240,0.65);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
-.nav-links a:hover,.nav-links a.active-view{color:var(--white);text-decoration:underline;text-underline-offset:6px;}
+.nav-links a:hover{color:var(--white);}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
 .hamburger span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;}
 
 section{min-height:100vh;position:relative;}
-body.section-focus-mode .base-section{display:none;}
 
-/* SEZIONI APERTBILI SOLO SU CLICK */
-.click-only-section{display:none;padding-top:85px;}
-.click-only-section.open{display:flex;}
-.back-to-main-btn{
-  background:transparent;color:var(--white);border:1px solid rgba(245,245,240,0.35);
-  padding:0.55rem 1.1rem;font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:700;
-  letter-spacing:0.16em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-bottom:1.5rem;
+/* MODALITA' SCHEDA DEDICATA */
+body.dedicated-view .home-view{display:none !important;}
+.dedicated-page{display:none;min-height:100vh;padding-top:95px;}
+body.dedicated-view .dedicated-page.active{display:flex;}
+
+.back-home-link{
+  display:inline-block;text-decoration:none;color:var(--white);
+  border:1px solid rgba(245,245,240,0.35);padding:0.55rem 1.1rem;
+  font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.5rem;transition:all 0.2s;
 }
-.back-to-main-btn:hover{border-color:var(--white);background:rgba(255,255,255,0.08);}
-.back-to-main-btn.light-theme{color:#0a0a0a;border-color:rgba(10,10,10,0.35);}
-.back-to-main-btn.light-theme:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.06);}
+.back-home-link:hover{border-color:var(--white);background:rgba(255,255,255,0.08);}
+.back-home-link.light{color:#0a0a0a;border-color:rgba(10,10,10,0.35);}
+.back-home-link.light:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.06);}
 
 /* HOME HERO & DROP RICORRENTI */
 #home{display:flex;flex-direction:column;justify-content:flex-start;padding-top:105px;}
@@ -154,7 +156,7 @@ body.section-focus-mode .base-section{display:none;}
 
 /* FOMO//2LIFE — LOOKBOOK & IDENTITA' */
 #fomo{background:#f5f5f0;color:#0a0a0a;flex-direction:column;justify-content:flex-start;}
-.fomo-inner{padding:4.5rem 3rem 8rem;width:100%;}
+.fomo-inner{padding:4rem 3rem 8rem;width:100%;}
 .fomo-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3.5rem;border-bottom:1px solid rgba(10,10,10,0.12);padding-bottom:2rem;}
 .fomo-title{font-family:'Rajdhani',sans-serif;font-size:clamp(3.2rem,8vw,7rem);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:#0a0a0a;line-height:0.88;}
 .fomo-tagline{max-width:420px;font-size:0.9rem;line-height:1.6;color:#444;}
@@ -174,7 +176,7 @@ body.section-focus-mode .base-section{display:none;}
 /* RAW//2LIFE */
 #raw{background:var(--black);flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;}
 #raw::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.012) 2px,rgba(255,255,255,0.012) 4px);pointer-events:none;}
-.raw-inner{padding:4.5rem 3rem 8rem;position:relative;z-index:1;width:100%;}
+.raw-inner{padding:4rem 3rem 8rem;position:relative;z-index:1;width:100%;}
 .raw-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;}
 .raw-title{font-family:'Pirata One',cursive;font-size:clamp(3.5rem,9vw,8.5rem);line-height:0.85;color:var(--white);text-transform:uppercase;letter-spacing:0.02em;}
 .raw-title .slash{color:var(--rust-light);}
@@ -188,7 +190,7 @@ body.section-focus-mode .base-section{display:none;}
 
 /* I NOSTRI ZAINI */
 #zaini{background:#0d0d0d;flex-direction:column;justify-content:flex-start;}
-.zaini-inner{padding:4.5rem 3rem 8rem;width:100%;}
+.zaini-inner{padding:4rem 3rem 8rem;width:100%;}
 .zaini-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;}
 .zaini-title-accent{color:var(--muted);}
 .zaini-carousel{position:relative;margin:3rem 0;}
@@ -278,7 +280,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   .drops-block{padding:4rem 1.5rem;}
   .chisiamo-inner{grid-template-columns:1fr;gap:2.5rem;padding:5rem 1.5rem;}
   .chisiamo-text{padding-left:0;}
-  .fomo-inner,.raw-inner,.zaini-inner{padding:4rem 1.5rem 5rem;}
+  .fomo-inner,.raw-inner,.zaini-inner{padding:3.5rem 1.5rem 5rem;}
   .contatti-inner{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
   .fomo-grid,.raw-grid{grid-template-columns:repeat(2,1fr);}
   footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
@@ -311,17 +313,17 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 
 <!-- NAVBAR -->
 <nav>
-  <a href="#home" class="nav-logo" onclick="resetClickSections()">
+  <a href="index.html" class="nav-logo">
     <div class="nav-logo-badge">A//O</div>
     <span class="nav-logo-text">AXIS//ONE</span>
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#home" onclick="resetClickSections()">Home</a></li>
-    <li><a href="#chi-siamo" onclick="resetClickSections()">Chi siamo</a></li>
-    <li><a href="#fomo" id="navFomo" onclick="openClickSection('fomo', event)">FOMO//2LIFE</a></li>
-    <li><a href="#raw" id="navRaw" onclick="openClickSection('raw', event)">RAW//2LIFE</a></li>
-    <li><a href="#zaini" id="navZaini" onclick="openClickSection('zaini', event)">Zaini</a></li>
-    <li><a href="#contatti" onclick="resetClickSections()">Contatti</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#chi-siamo">Chi siamo</a></li>
+    <li><a href="index.html?vista=fomo" target="_blank" rel="noopener">FOMO//2LIFE</a></li>
+    <li><a href="index.html?vista=raw" target="_blank" rel="noopener">RAW//2LIFE</a></li>
+    <li><a href="index.html?vista=zaini" target="_blank" rel="noopener">Zaini</a></li>
+    <li><a href="index.html#contatti">Contatti</a></li>
   </ul>
   <div class="hamburger" id="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -329,7 +331,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </nav>
 
 <!-- HOME + DROP RICORRENTI -->
-<section id="home" class="base-section">
+<section id="home" class="home-view">
   <div class="home-hero">
     <div class="home-bg">
       <div class="home-img-placeholder" id="homeImg1">[ FOTO DI GRUPPO ]</div>
@@ -344,8 +346,8 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
       </h1>
       <p class="home-sub">Non siamo un brand per tutti. Siamo per chi sa già chi è — e lo dimostra ogni giorno attraverso quello che indossa.</p>
       <div class="home-actions">
-        <a href="#drop-ricorrenti" class="home-cta" onclick="resetClickSections()">Drop Ricorrenti</a>
-        <button type="button" class="home-cta-sec" onclick="openClickSection('fomo')">FOMO//2LIFE</button>
+        <a href="#drop-ricorrenti" class="home-cta">Drop Ricorrenti</a>
+        <a href="index.html?vista=fomo" target="_blank" rel="noopener" class="home-cta-sec">FOMO//2LIFE</a>
       </div>
     </div>
     <span class="home-scroll">Scroll</span>
@@ -476,7 +478,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </section>
 
 <!-- CHI SIAMO -->
-<section id="chi-siamo" class="base-section">
+<section id="chi-siamo" class="home-view">
   <div class="chisiamo-inner">
     <div class="chisiamo-img-wrap">
       <div class="chisiamo-img-placeholder" id="chisiamoImg">[ FOTO ORIZZONTALE ]</div>
@@ -505,16 +507,16 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- FOMO//2LIFE — LOOKBOOK & IDENTITA' (SOLO SU CLICK) -->
-<section id="fomo" class="click-only-section">
+<!-- PAGINA DEDICATA: FOMO//2LIFE (NUOVA SCHEDA STESSO SITO) -->
+<section id="fomo" class="dedicated-page">
   <div class="fomo-inner">
-    <button type="button" class="back-to-main-btn light-theme" onclick="resetClickSections()">← Torna alla Home</button>
+    <a href="index.html" class="back-home-link light">← Torna alla Home</a>
     <div class="fomo-header">
       <div>
-        <p class="section-label" style="color:#666;">Identità &amp; Lookbook</p>
+        <p class="section-label" style="color:#666;">Pagina Dedicata — Lookbook</p>
         <h2 class="fomo-title">FOMO//2LIFE</h2>
       </div>
-      <p class="fomo-tagline"><strong>Grafica pulita, tessuti pesanti, stampe ad alta definizione.</strong> Il lookbook dedicato alla linea FOMO//2LIFE.</p>
+      <p class="fomo-tagline"><strong>Grafica pulita, tessuti pesanti, stampe ad alta definizione.</strong> Lookbook completo della linea FOMO//2LIFE.</p>
     </div>
 
     <div class="lookbook-header">
@@ -536,10 +538,10 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- RAW//2LIFE (SOLO SU CLICK) -->
-<section id="raw" class="click-only-section">
+<!-- PAGINA DEDICATA: RAW//2LIFE (NUOVA SCHEDA STESSO SITO) -->
+<section id="raw" class="dedicated-page">
   <div class="raw-inner">
-    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Torna alla Home</button>
+    <a href="index.html" class="back-home-link">← Torna alla Home</a>
     <div class="raw-header">
       <div>
         <span class="raw-tag">Divisione 02 — Senza Filtri</span>
@@ -561,11 +563,11 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
   </div>
 </section>
 
-<!-- I NOSTRI ZAINI (SOLO SU CLICK) -->
-<section id="zaini" class="click-only-section">
+<!-- PAGINA DEDICATA: I NOSTRI ZAINI (NUOVA SCHEDA STESSO SITO) -->
+<section id="zaini" class="dedicated-page">
   <div class="zaini-inner">
-    <button type="button" class="back-to-main-btn" onclick="resetClickSections()">← Torna alla Home</button>
-    <p class="section-label">Accessori &amp; Collezione</p>
+    <a href="index.html" class="back-home-link">← Torna alla Home</a>
+    <p class="section-label">Pagina Dedicata — Accessori</p>
     <h2 class="zaini-title">I nostri <span class="zaini-title-accent">zaini</span></h2>
     <div class="zaini-carousel">
       <div class="carousel-track-wrap">
@@ -608,7 +610,7 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </section>
 
 <!-- CONTATTI -->
-<section id="contatti" class="base-section">
+<section id="contatti" class="home-view">
   <div class="contatti-inner">
     <div class="contatti-left">
       <p class="contatti-section-label">Contatti &amp; Ordini</p>
@@ -679,6 +681,25 @@ footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:fle
 </div>
 
 <script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var vista = params.get('vista');
+  var map = { fomo: 'fomo', raw: 'raw', zaini: 'zaini' };
+  if(vista && map[vista]){
+    document.body.classList.add('dedicated-view');
+    var pageEl = document.getElementById(map[vista]);
+    if(pageEl){
+      pageEl.classList.add('active');
+      var labels = {
+        fomo: 'FOMO//2LIFE — AXIS//ONE',
+        raw: 'RAW//2LIFE — AXIS//ONE',
+        zaini: 'Zaini — AXIS//ONE'
+      };
+      document.title = labels[vista] || 'AXIS//ONE';
+    }
+  }
+})();
+
 function toggleMenu(){
   document.getElementById('navLinks').classList.toggle('open');
 }
@@ -687,30 +708,6 @@ document.querySelectorAll('.nav-links a').forEach(function(a){
     document.getElementById('navLinks').classList.remove('open');
   });
 });
-
-function resetClickSections(){
-  document.body.classList.remove('section-focus-mode');
-  document.querySelectorAll('.click-only-section').forEach(function(sec){
-    sec.classList.remove('open');
-  });
-  document.querySelectorAll('.nav-links a').forEach(function(link){
-    link.classList.remove('active-view');
-  });
-}
-
-function openClickSection(sectionId, ev){
-  if(ev) ev.preventDefault();
-  resetClickSections();
-  document.body.classList.add('section-focus-mode');
-  var target = document.getElementById(sectionId);
-  if(target){
-    target.classList.add('open');
-    var navId = sectionId === 'fomo' ? 'navFomo' : (sectionId === 'raw' ? 'navRaw' : 'navZaini');
-    var navLink = document.getElementById(navId);
-    if(navLink) navLink.classList.add('active-view');
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-}
 
 var productsState = {
   freedom: {
