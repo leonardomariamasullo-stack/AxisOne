@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIS//ONE — Official Streetwear</title>
+<link rel="icon" type="image/png" href="logo-axis-one.png">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0a0a0a;
+  --white:#f5f5f0;
+  --gray:#161616;
+  --muted:#888;
+  --rust:#8B3A1A;
+  --rust-light:#C4501E;
+  --military:#3A4A2A;
+  --xmas-red:#b91c1c;
+  --xmas-red-dark:#7f1d1d;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;}
+
+/* TOP ANNOUNCEMENT MARQUEE */
+.marquee-bar{
+  position:fixed;top:0;left:0;width:100%;height:32px;z-index:110;
+  background:var(--white);color:var(--black);
+  display:flex;align-items:center;overflow:hidden;
+  font-family:'Rajdhani',sans-serif;font-size:0.75rem;font-weight:700;
+  letter-spacing:0.22em;text-transform:uppercase;
+}
+.marquee-track{
+  display:flex;white-space:nowrap;animation:marquee 24s linear infinite;
+}
+.marquee-track span{padding:0 2.5rem;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* NAV */
+nav{
+  position:fixed;top:32px;left:0;width:100%;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;background:rgba(10,10,10,0.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.nav-logo{display:flex;align-items:center;gap:0.8rem;text-decoration:none;}
+.nav-logo-text{font-family:'Rajdhani',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:0.15em;color:var(--white);text-transform:uppercase;}
+.nav-logo-badge{width:32px;height:32px;border:1.5px solid var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;color:var(--white);}
+.nav-right{display:flex;align-items:center;gap:1.6rem;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(245,245,240,0.65);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
+.nav-links a:hover{color:var(--white);}
+.bag-btn{
+  background:var(--white);color:var(--black);border:1px solid var(--white);
+  padding:0.45rem 0.9rem;font-family:'Rajdhani',sans-serif;font-size:0.76rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+  white-space:nowrap;
+}
+.bag-btn:hover{background:transparent;color:var(--white);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:1.5px;background:var(--white);transition:all 0.3s;}
+
+section{min-height:100vh;position:relative;}
+
+/* MODALITA' SCHEDA DEDICATA */
+body.dedicated-view .home-view,
+body.dedicated-view .xmas-popup-backdrop{display:none !important;}
+.dedicated-page{display:none;min-height:100vh;padding-top:95px;}
+body.dedicated-view .dedicated-page.active{display:flex;}
+
+.back-home-link{
+  display:inline-block;text-decoration:none;color:var(--white);
+  border:1px solid rgba(245,245,240,0.35);padding:0.55rem 1.1rem;
+  font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;margin-bottom:1.5rem;transition:all 0.2s;
+}
+.back-home-link:hover{border-color:var(--white);background:rgba(255,255,255,0.08);}
+.back-home-link.light{color:#0a0a0a;border-color:rgba(10,10,10,0.35);}
+.back-home-link.light:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.06);}
+
+/* HOME HERO & DROP RICORRENTI */
+#home{display:flex;flex-direction:column;justify-content:flex-start;padding-top:105px;}
+.home-hero{position:relative;height:82vh;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;}
+.home-bg{position:absolute;inset:0;width:100%;height:100%;}
+.home-img-placeholder{background:#151515;display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:#3a3a3a;letter-spacing:0.18em;text-transform:uppercase;width:100%;height:100%;}
+.home-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.96) 5%,rgba(10,10,10,0.35) 55%,rgba(10,10,10,0.2) 100%);}
+.home-content{position:relative;z-index:2;padding:3.5rem;}
+.home-eyebrow{font-size:0.72rem;letter-spacing:0.32em;text-transform:uppercase;color:rgba(245,245,240,0.55);margin-bottom:0.8rem;}
+.home-title{font-family:'Rajdhani',sans-serif;font-size:clamp(3.2rem,8vw,7.2rem);font-weight:700;line-height:0.88;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:1.4rem;}
+.home-title span{display:block;}
+.home-sub{max-width:480px;font-size:0.95rem;line-height:1.65;color:rgba(245,245,240,0.7);margin-bottom:2rem;}
+.home-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.home-cta{display:inline-block;background:var(--white);color:var(--black);border:1px solid var(--white);padding:0.85rem 2.2rem;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;}
+.home-cta:hover{background:transparent;color:var(--white);}
+.home-cta-sec{display:inline-block;border:1px solid rgba(245,245,240,0.35);background:transparent;padding:0.85rem 2rem;font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);text-decoration:none;transition:all 0.25s;cursor:pointer;}
+.home-cta-sec:hover{border-color:var(--white);}
+.home-scroll{position:absolute;right:3rem;top:50%;transform:translateY(-50%) rotate(90deg);font-size:0.65rem;letter-spacing:0.25em;color:rgba(245,245,240,0.3);text-transform:uppercase;}
+
+/* DROP RICORRENTI IN HOME */
+.drops-block{background:#f5f5f0;color:#0a0a0a;padding:5.5rem 3rem;position:relative;}
+.drops-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;border-bottom:1px solid rgba(10,10,10,0.12);padding-bottom:1.8rem;}
+.drops-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.6rem,6vw,5rem);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:#0a0a0a;line-height:0.9;}
+.drops-tagline{max-width:430px;font-size:0.9rem;line-height:1.6;color:#444;}
+.drops-tagline strong{color:#0a0a0a;font-weight:600;}
+
+/* BANNER PUBBLICITARIO STILE SUBITO */
+.subito-xmas-banner{
+  margin:2.5rem 0;
+  background:linear-gradient(120deg, var(--xmas-red-dark) 0%, var(--xmas-red) 55%, #dc2626 100%);
+  color:#ffffff;
+  border:2px solid #0a0a0a;
+  padding:1.8rem 2.2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,0.22);
+}
+.subito-xmas-tag{
+  display:inline-block;
+  background:#ffffff;
+  color:var(--xmas-red-dark);
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.72rem;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:0.25rem 0.65rem;
+  margin-bottom:0.55rem;
+}
+.subito-xmas-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(1.7rem, 3.6vw, 2.7rem);
+  font-weight:700;
+  text-transform:uppercase;
+  line-height:0.98;
+  letter-spacing:0.03em;
+}
+.subito-xmas-sub{
+  font-size:0.86rem;
+  color:rgba(255,255,255,0.9);
+  margin-top:0.45rem;
+  max-width:520px;
+}
+.subito-xmas-actions{display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;}
+.subito-xmas-btn{
+  background:#ffffff;
+  color:var(--xmas-red-dark);
+  border:1px solid #ffffff;
+  padding:0.75rem 1.35rem;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.84rem;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.subito-xmas-btn:hover{background:#0a0a0a;color:#ffffff;border-color:#0a0a0a;}
+.subito-xmas-hide{
+  background:transparent;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.45);
+  padding:0.72rem 1rem;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.76rem;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.subito-xmas-hide:hover{border-color:#ffffff;background:rgba(0,0,0,0.18);}
+
+/* POP-UP NATALIZIO */
+.xmas-popup-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.72);
+  backdrop-filter:blur(5px);
+  z-index:520;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:1.2rem;
+}
+.xmas-popup-backdrop.open{display:flex;}
+.xmas-popup-card{
+  width:100%;
+  max-width:460px;
+  background:linear-gradient(160deg, var(--xmas-red-dark) 0%, var(--xmas-red) 100%);
+  color:#ffffff;
+  border:2px solid #ffffff;
+  padding:2.2rem 1.8rem;
+  position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,0.55);
+}
+.xmas-popup-close{
+  position:absolute;
+  top:0.85rem;
+  right:0.85rem;
+  width:32px;
+  height:32px;
+  background:#0a0a0a;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.4);
+  cursor:pointer;
+  font-size:1rem;
+}
+.xmas-popup-badge{
+  display:inline-block;
+  background:#0a0a0a;
+  color:#ffffff;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  padding:0.25rem 0.65rem;
+  margin-bottom:0.8rem;
+}
+.xmas-popup-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:2.3rem;
+  font-weight:700;
+  line-height:0.95;
+  text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.xmas-popup-text{
+  font-size:0.9rem;
+  line-height:1.65;
+  color:rgba(255,255,255,0.92);
+  margin-bottom:1.5rem;
+}
+.xmas-popup-btns{display:flex;gap:0.7rem;flex-wrap:wrap;}
+
+/* CHI SIAMO */
+#chi-siamo{background:#0d0d0d;display:flex;flex-direction:column;justify-content:center;}
+.chisiamo-inner{padding:8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.chisiamo-img-wrap{position:relative;}
+.chisiamo-img-placeholder{width:100%;aspect-ratio:4/3;background:#181818;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#333;letter-spacing:0.1em;text-transform:uppercase;}
+.chisiamo-img-label{position:absolute;bottom:-1px;left:0;background:var(--white);color:var(--black);font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.1em;padding:0.4rem 1rem;text-transform:uppercase;}
+.chisiamo-text{padding-left:1rem;}
+.section-label{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;}
+.section-label::before{content:'';width:24px;height:1px;background:var(--muted);}
+.chisiamo-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;line-height:0.9;text-transform:uppercase;margin-bottom:1.8rem;}
+.chisiamo-desc{font-size:0.95rem;line-height:1.75;color:rgba(245,245,240,0.65);margin-bottom:2.2rem;}
+.team-title{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;}
+.team-list{display:flex;flex-direction:column;gap:0.9rem;}
+.team-member{padding-bottom:0.9rem;border-bottom:1px solid rgba(255,255,255,0.06);}
+.team-name{font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;}
+.team-role{font-size:0.74rem;color:var(--muted);letter-spacing:0.06em;margin-top:0.2rem;line-height:1.4;}
+
+/* PRODUCT CARDS GRID */
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;position:relative;z-index:2;}
+.product-card{background:#ffffff;border:1px solid rgba(10,10,10,0.08);display:flex;flex-direction:column;transition:transform 0.25s,box-shadow 0.25s;position:relative;z-index:2;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,0.08);}
+.product-media{position:relative;aspect-ratio:1/1;background:#f8f8f8;overflow:hidden;cursor:pointer;}
+.product-media img{width:100%;height:100%;object-fit:contain;padding:1.5rem;transition:opacity 0.35s ease,transform 0.4s ease;}
+.product-media img.img-front{position:absolute;inset:0;opacity:0;}
+.product-card:hover .product-media img.img-front{opacity:1;transform:scale(1.03);}
+.product-card:hover .product-media img.img-back{opacity:0;}
+.product-badge{position:absolute;top:1rem;left:1rem;background:#0a0a0a;color:#f5f5f0;font-family:'Rajdhani',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.3rem 0.7rem;z-index:2;}
+.product-hover-hint{position:absolute;bottom:0.8rem;right:0.8rem;background:rgba(10,10,10,0.06);color:#555;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.6rem;}
+
+.product-info{padding:1.8rem;display:flex;flex-direction:column;gap:1.1rem;flex:1;}
+.product-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
+.product-name{font-family:'Rajdhani',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;line-height:1.15;color:#0a0a0a;}
+.product-price{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;color:#0a0a0a;white-space:nowrap;}
+.product-sub{font-size:0.78rem;color:#666;line-height:1.5;}
+
+/* VARIANT SELECTORS */
+.selector-group{display:flex;flex-direction:column;gap:0.45rem;}
+.selector-label{font-size:0.68rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#666;display:flex;justify-content:space-between;}
+.selector-label span{color:#0a0a0a;font-weight:700;}
+.pill-row{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.pill-btn{
+  border:1px solid rgba(10,10,10,0.2);background:transparent;color:#0a0a0a;
+  padding:0.4rem 0.85rem;font-family:'Space Grotesk',sans-serif;font-size:0.74rem;font-weight:500;
+  cursor:pointer;transition:all 0.18s;display:inline-flex;align-items:center;gap:0.4rem;
+}
+.pill-btn:hover{border-color:#0a0a0a;}
+.pill-btn.active{background:#0a0a0a;color:#f5f5f0;border-color:#0a0a0a;}
+.color-dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,0.2);}
+
+.product-actions{display:flex;flex-direction:column;gap:0.55rem;margin-top:auto;padding-top:0.5rem;}
+.product-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;}
+.btn-order{
+  background:#0a0a0a;color:#f5f5f0;border:1px solid #0a0a0a;
+  padding:0.78rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.btn-order:hover{background:#222;}
+.btn-bag-add{
+  background:#f5f5f0;color:#0a0a0a;border:1px solid #0a0a0a;
+  padding:0.78rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.84rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.btn-bag-add:hover{background:#0a0a0a;color:#f5f5f0;}
+.btn-details{
+  background:transparent;color:#0a0a0a;border:1px solid rgba(10,10,10,0.22);
+  padding:0.65rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.78rem;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;width:100%;
+}
+.btn-details:hover{border-color:#0a0a0a;background:rgba(10,10,10,0.04);}
+
+/* FOMO//2LIFE — LOOKBOOK & IDENTITA' */
+#fomo{background:#f5f5f0;color:#0a0a0a;flex-direction:column;justify-content:flex-start;}
+.fomo-inner{padding:4rem 3rem 8rem;width:100%;}
+.fomo-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3.5rem;border-bottom:1px solid rgba(10,10,10,0.12);padding-bottom:2rem;}
+.fomo-title{font-family:'Rajdhani',sans-serif;font-size:clamp(3.2rem,8vw,7rem);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;color:#0a0a0a;line-height:0.88;}
+.fomo-tagline{max-width:420px;font-size:0.9rem;line-height:1.6;color:#444;}
+.fomo-tagline strong{color:#0a0a0a;font-weight:600;}
+
+/* FOMO LOOKBOOK GALLERY */
+.lookbook-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.lookbook-title{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;}
+.fomo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:3.5rem;}
+.fomo-cell{aspect-ratio:3/4;background:#e8e8e3;position:relative;overflow:hidden;}
+.fomo-cell img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.fomo-cell:hover img{transform:scale(1.04);}
+.fomo-manifesto{max-width:720px;margin:0 auto;text-align:center;padding-top:1rem;}
+.fomo-manifesto p{font-size:0.95rem;line-height:1.85;color:#2a2a2a;margin-bottom:1rem;}
+.fomo-last{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#0a0a0a;margin-top:1rem;}
+
+/* RAW//2LIFE */
+#raw{background:var(--black);flex-direction:column;justify-content:flex-start;position:relative;overflow:hidden;}
+#raw::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.012) 2px,rgba(255,255,255,0.012) 4px);pointer-events:none;}
+.raw-inner{padding:4rem 3rem 8rem;position:relative;z-index:1;width:100%;}
+.raw-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;}
+.raw-title{font-family:'Pirata One',cursive;font-size:clamp(3.5rem,9vw,8.5rem);line-height:0.85;color:var(--white);text-transform:uppercase;letter-spacing:0.02em;}
+.raw-title .slash{color:var(--rust-light);}
+.raw-tag{display:inline-block;background:var(--military);color:rgba(245,245,240,0.85);font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;padding:0.35rem 0.9rem;margin-bottom:0.8rem;}
+.raw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:3.5rem;}
+.raw-cell{aspect-ratio:3/4;position:relative;overflow:hidden;}
+.raw-cell-placeholder{display:flex;align-items:center;justify-content:center;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;width:100%;height:100%;border:1px solid rgba(255,255,255,0.04);}
+.raw-text-block{max-width:720px;border-left:2px solid var(--rust);padding-left:1.8rem;}
+.raw-text-block p{font-size:0.95rem;line-height:1.85;color:rgba(245,245,240,0.65);margin-bottom:1rem;}
+.raw-last{font-family:'Pirata One',cursive;font-size:1.4rem;color:rgba(245,245,240,0.9);margin-top:1.2rem;}
+
+
+/* CONTATTI */
+#contatti{background:#0a0a0a;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,0.05);}
+.contatti-inner{padding:8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.contatti-section-label{font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:0.8rem;}
+.contatti-section-label::before{content:'';width:24px;height:1px;background:var(--muted);}
+.contatti-names{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;line-height:2.2;color:rgba(245,245,240,0.9);margin-bottom:2.5rem;}
+.contatti-names span{color:var(--muted);font-size:0.72rem;font-weight:400;letter-spacing:0.05em;font-family:'Space Grotesk',sans-serif;display:block;line-height:1;margin-top:-0.4rem;margin-bottom:0.8rem;}
+.social-list{display:flex;flex-direction:column;gap:0;margin-bottom:2.5rem;}
+.social-item{display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.06);transition:opacity 0.2s;}
+.social-item:hover{opacity:0.6;}
+.social-icon{width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.social-icon svg{width:16px;height:16px;fill:var(--white);}
+.social-handle{font-size:0.85rem;letter-spacing:0.08em;}
+.contatti-dm{font-size:0.84rem;line-height:1.8;color:rgba(245,245,240,0.55);border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;}
+.contatti-big{font-family:'Rajdhani',sans-serif;font-size:clamp(3rem,6vw,5rem);font-weight:700;text-transform:uppercase;line-height:0.9;margin-bottom:2rem;letter-spacing:0.02em;}
+.contatti-tagline{font-size:0.88rem;line-height:1.8;color:rgba(245,245,240,0.5);max-width:340px;}
+
+footer{padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;}
+.footer-brand{font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.2em;color:rgba(255,255,255,0.3);text-transform:uppercase;}
+.footer-copy{font-size:0.7rem;letter-spacing:0.1em;color:rgba(255,255,255,0.2);}
+
+/* QUICK VIEW PRODUCT MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  z-index:500;display:none;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:#f5f5f0;color:#0a0a0a;max-width:880px;width:100%;max-height:90vh;
+  overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;width:36px;height:36px;background:#0a0a0a;color:#fff;
+  border:none;font-size:1.2rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;
+}
+.modal-gallery{background:#ffffff;padding:2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;}
+.modal-main-img{width:100%;max-height:360px;object-fit:contain;}
+.modal-thumbs{display:flex;gap:0.6rem;}
+.modal-thumb{width:64px;height:64px;border:1px solid rgba(0,0,0,0.15);padding:4px;cursor:pointer;object-fit:contain;background:#fff;}
+.modal-thumb.active{border:2px solid #0a0a0a;}
+.modal-body{padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1rem;}
+.modal-cat{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:#777;}
+.modal-title{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;text-transform:uppercase;line-height:1.1;}
+.modal-price{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;}
+.modal-specs{list-style:none;font-size:0.82rem;color:#333;line-height:1.8;border-top:1px solid rgba(0,0,0,0.1);border-bottom:1px solid rgba(0,0,0,0.1);padding:0.9rem 0;}
+.modal-specs li::before{content:'— ';color:#0a0a0a;font-weight:700;}
+.modal-actions-stack{display:flex;flex-direction:column;gap:0.6rem;margin-top:auto;}
+
+/* CARRELLO E-COMMERCE DRAWER */
+.bag-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(5px);
+  z-index:550;display:none;justify-content:flex-end;
+}
+.bag-backdrop.open{display:flex;}
+.bag-drawer{
+  width:100%;max-width:440px;background:#f5f5f0;color:#0a0a0a;height:100%;
+  padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.1rem;overflow-y:auto;
+}
+.bag-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(10,10,10,0.14);padding-bottom:1rem;}
+.bag-head h3{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+.bag-close{background:#0a0a0a;color:#f5f5f0;border:none;width:32px;height:32px;cursor:pointer;font-size:1rem;}
+.bag-items{display:flex;flex-direction:column;gap:0.75rem;}
+.bag-item{background:#fff;border:1px solid rgba(10,10,10,0.1);padding:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;}
+.bag-item-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;}
+.bag-item-meta{font-size:0.74rem;color:#555;margin-top:0.15rem;}
+.bag-qty-box{display:flex;align-items:center;gap:0.35rem;}
+.qty-btn{width:24px;height:24px;border:1px solid rgba(10,10,10,0.25);background:#f5f5f0;color:#0a0a0a;font-weight:700;cursor:pointer;}
+.qty-val{font-size:0.8rem;font-weight:700;min-width:16px;text-align:center;}
+.bag-remove{background:transparent;border:1px solid rgba(10,10,10,0.22);color:#0a0a0a;padding:0.25rem 0.5rem;font-size:0.68rem;cursor:pointer;}
+.bag-remove:hover{background:#0a0a0a;color:#fff;}
+
+.payment-box{background:#ffffff;border:1px solid rgba(10,10,10,0.14);padding:0.95rem;display:flex;flex-direction:column;gap:0.55rem;}
+.payment-label{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#444;}
+.payment-select{width:100%;padding:0.55rem 0.65rem;border:1px solid rgba(10,10,10,0.25);background:#f5f5f0;color:#0a0a0a;font-family:'Space Grotesk',sans-serif;font-size:0.8rem;}
+.payment-info{font-size:0.76rem;color:#333;line-height:1.5;background:#f5f5f0;padding:0.65rem;border-left:2px solid #0a0a0a;}
+.payment-link-btn{
+  display:inline-block;margin-top:0.45rem;background:#0a0a0a;color:#f5f5f0;text-decoration:none;
+  padding:0.45rem 0.8rem;font-family:'Rajdhani',sans-serif;font-size:0.76rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+
+.bag-footer{border-top:1px solid rgba(10,10,10,0.14);padding-top:1rem;display:flex;flex-direction:column;gap:0.55rem;margin-top:auto;}
+.bag-total{display:flex;justify-content:space-between;font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;}
+
+/* TOAST NOTIFICATION */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;background:#0a0a0a;color:#f5f5f0;
+  border:1px solid rgba(255,255,255,0.2);padding:1rem 1.5rem;z-index:600;
+  font-size:0.82rem;line-height:1.5;max-width:340px;box-shadow:0 15px 35px rgba(0,0,0,0.4);
+  transform:translateY(140%);transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
+}
+.toast.show{transform:translateY(0);}
+.toast strong{display:block;font-family:'Rajdhani',sans-serif;font-size:1rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;color:#fff;}
+
+@media(max-width:900px){
+  .shop-grid{grid-template-columns:1fr;}
+  .modal-box{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0.9rem 1.5rem;}
+  .nav-right{gap:0.8rem;}
+  .nav-links{display:none;flex-direction:column;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(10,10,10,0.98);align-items:center;justify-content:center;gap:2.5rem;z-index:200;}
+  .nav-links.open{display:flex;}
+  .nav-links a{font-size:1.1rem;}
+  .hamburger{display:flex;z-index:300;}
+  .home-content{padding:1.8rem 1.5rem;}
+  .drops-block{padding:4rem 1.5rem;}
+  .chisiamo-inner{grid-template-columns:1fr;gap:2.5rem;padding:5rem 1.5rem;}
+  .chisiamo-text{padding-left:0;}
+  .fomo-inner,.raw-inner{padding:3.5rem 1.5rem 5rem;}
+  .contatti-inner{grid-template-columns:1fr;gap:3rem;padding:5rem 1.5rem;}
+  .fomo-grid,.raw-grid{grid-template-columns:repeat(2,1fr);}
+  footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- MARQUEE BAR -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>AXIS//ONE DROP RICORRENTI LIVE</span>
+    <span>•</span>
+    <span>SPEDIZIONI IN TUTTA ITALIA</span>
+    <span>•</span>
+    <span>FOMO//2LIFE &amp; RAW//2LIFE</span>
+    <span>•</span>
+    <span>ORDINI DIRETTI IN DM SU INSTAGRAM &amp; TIKTOK</span>
+    <span>•</span>
+    <span>AXIS//ONE DROP RICORRENTI LIVE</span>
+    <span>•</span>
+    <span>SPEDIZIONI IN TUTTA ITALIA</span>
+    <span>•</span>
+    <span>FOMO//2LIFE &amp; RAW//2LIFE</span>
+    <span>•</span>
+    <span>ORDINI DIRETTI IN DM SU INSTAGRAM &amp; TIKTOK</span>
+    <span>•</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-badge">A//O</div>
+    <span class="nav-logo-text">AXIS//ONE</span>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#chi-siamo">Chi siamo</a></li>
+      <li><a href="#fomo">FOMO//2LIFE</a></li>
+      <li><a href="#raw">RAW//2LIFE</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <button type="button" class="bag-btn" onclick="openBag()">Borsa (<span id="bagCount">0</span>)</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- POP-UP NATALIZIO -->
+<div class="xmas-popup-backdrop" id="xmasPopup" onclick="closeXmasPopupOnBg(event)">
+  <div class="xmas-popup-card">
+    <button type="button" class="xmas-popup-close" onclick="closeXmasPopup()" aria-label="Chiudi pop-up">&#10005;</button>
+    <span class="xmas-popup-badge">Speciale Dicembre — AXIS//ONE</span>
+    <h3 class="xmas-popup-title">Preparati agli sconti natalizi</h3>
+    <p class="xmas-popup-text">Sta arrivando il periodo delle feste con selezioni dedicate, combo e novità su <strong>FOMO//2LIFE</strong> e <strong>RAW//2LIFE</strong>. Dai un'occhiata ai drop attivi o scrivi in DM per non perderti nulla.</p>
+    <div class="xmas-popup-btns">
+      <a href="#drop-ricorrenti" class="subito-xmas-btn" onclick="closeXmasPopup()">Vai ai drop</a>
+      <button type="button" class="subito-xmas-hide" onclick="closeXmasPopup()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME + DROP RICORRENTI -->
+<section id="home" class="home-view">
+  <div class="home-hero">
+    <div class="home-bg">
+      <div class="home-img-placeholder" id="homeImg1">[ FOTO DI GRUPPO ]</div>
+    </div>
+    <div class="home-overlay"></div>
+    <div class="home-content">
+      <p class="home-eyebrow">Streetwear — Alife, Campania</p>
+      <h1 class="home-title">
+        <span>Esprimi</span>
+        <span>il tuo stile</span>
+        <span>con AXIS//ONE</span>
+      </h1>
+      <p class="home-sub">Non siamo un brand per tutti. Siamo per chi sa già chi è — e lo dimostra ogni giorno attraverso quello che indossa.</p>
+      <div class="home-actions">
+        <a href="#drop-ricorrenti" class="home-cta">Drop Ricorrenti</a>
+        <a href="#fomo" class="home-cta-sec">FOMO//2LIFE</a>
+      </div>
+    </div>
+    <span class="home-scroll">Scroll</span>
+  </div>
+
+  <!-- DROP RICORRENTI -->
+  <div class="drops-block" id="drop-ricorrenti">
+    <div class="drops-header">
+      <div>
+        <p class="section-label" style="color:#666;">Drop Ricorrenti</p>
+        <h2 class="drops-title">Felpe del Drop</h2>
+      </div>
+      <p class="drops-tagline"><strong>Drop ricorrenti AXIS//ONE.</strong> Scegli variante e taglia: puoi copiare subito il testo per il DM oppure mettere il capo nella borsa.</p>
+    </div>
+
+    <div class="shop-grid">
+
+      <!-- PRODOTTO 1: FREEDOM (6 VARIANTI) -->
+      <div class="product-card" id="card-freedom">
+        <div class="product-media" onclick="openModal('freedom')">
+          <span class="product-badge">6 Varianti</span>
+          <img src="hoodie-freedom-white-green.jpeg" alt="Hoodie FREEDOM Retro" class="img-back" id="freedom-img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie FREEDOM Fronte" class="img-front" id="freedom-img-front">
+          <span class="product-hover-hint">Passa sopra per il fronte</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <h3 class="product-name" id="freedom-title">Hoodie Unisex con Cappuccio FREEDOM Bianca/Verde</h3>
+            <span class="product-price">€59,99</span>
+          </div>
+          <p class="product-sub">Stampa frontale minimal <strong>AXIS//ONE</strong> e maxi grafica posteriore <strong>FREEDOM</strong>. Disponibile su base Bianca o Nera con 3 colorazioni grafica.</p>
+
+          <div class="selector-group">
+            <div class="selector-label">Colore Felpa (Base): <span id="freedom-base-label">Bianca</span></div>
+            <div class="pill-row" id="freedom-base-pills">
+              <button class="pill-btn active" onclick="selectFreedomBase('Bianca', this)">
+                <span class="color-dot" style="background:#ffffff;"></span> Bianca
+              </button>
+              <button class="pill-btn" onclick="selectFreedomBase('Nera', this)">
+                <span class="color-dot" style="background:#111111;"></span> Nera
+              </button>
+            </div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-label">Colore Grafica: <span id="freedom-gfx-label">Verde</span></div>
+            <div class="pill-row" id="freedom-gfx-pills">
+              <button class="pill-btn active" onclick="selectFreedomGfx('Verde', this)">
+                <span class="color-dot" style="background:#5c8d67;"></span> Verde
+              </button>
+              <button class="pill-btn" onclick="selectFreedomGfx('Viola', this)">
+                <span class="color-dot" style="background:#7b4b94;"></span> Viola
+              </button>
+              <button class="pill-btn" onclick="selectFreedomGfx('Azzurra', this)">
+                <span class="color-dot" style="background:#3898ec;"></span> Azzurra
+              </button>
+            </div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-label">Taglia: <span id="freedom-size-label">L</span></div>
+            <div class="pill-row" id="freedom-size-pills">
+              <button class="pill-btn" onclick="selectSize('freedom', 'S', this)">S</button>
+              <button class="pill-btn" onclick="selectSize('freedom', 'M', this)">M</button>
+              <button class="pill-btn active" onclick="selectSize('freedom', 'L', this)">L</button>
+              <button class="pill-btn" onclick="selectSize('freedom', 'XL', this)">XL</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <div class="product-actions-row">
+              <button class="btn-order" onclick="orderProduct('freedom')">Copia testo DM</button>
+              <button class="btn-bag-add" onclick="addToBag('freedom')">Metti nella borsa</button>
+            </div>
+            <button class="btn-details" onclick="openModal('freedom')">Dettagli</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODOTTO 2: I'M IN PRIME -->
+      <div class="product-card" id="card-prime">
+        <div class="product-media" onclick="openModal('prime')">
+          <span class="product-badge">Drop Ricorrente</span>
+          <img src="hoodie-prime-white.jpeg" alt="Hoodie I'M IN PRIME Retro" class="img-back" id="prime-img-back">
+          <img src="hoodie-front-white.jpeg" alt="Hoodie I'M IN PRIME Fronte" class="img-front" id="prime-img-front">
+          <span class="product-hover-hint">Passa sopra per il fronte</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top">
+            <h3 class="product-name" id="prime-title">Hoodie Unisex con Cappuccio I'M IN PRIME Bianca</h3>
+            <span class="product-price">€59,99</span>
+          </div>
+          <p class="product-sub">Logo centrale <strong>AXIS//ONE</strong> sul petto e grafica posteriore <strong>I'M IN PRIME</strong> con dettagli metallizzati e firma <em>-ALIFE-</em>.</p>
+
+          <div class="selector-group">
+            <div class="selector-label">Colore Felpa (Base): <span id="prime-base-label">Bianca</span></div>
+            <div class="pill-row">
+              <button class="pill-btn active" onclick="selectPrimeBase('Bianca', this)">
+                <span class="color-dot" style="background:#ffffff;"></span> Bianca
+              </button>
+              <button class="pill-btn" onclick="selectPrimeBase('Nera', this)">
+                <span class="color-dot" style="background:#111111;"></span> Nera
+              </button>
+            </div>
+          </div>
+
+          <div class="selector-group">
+            <div class="selector-label">Taglia: <span id="prime-size-label">L</span></div>
+            <div class="pill-row">
+              <button class="pill-btn" onclick="selectSize('prime', 'S', this)">S</button>
+              <button class="pill-btn" onclick="selectSize('prime', 'M', this)">M</button>
+              <button class="pill-btn active" onclick="selectSize('prime', 'L', this)">L</button>
+              <button class="pill-btn" onclick="selectSize('prime', 'XL', this)">XL</button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <div class="product-actions-row">
+              <button class="btn-order" onclick="orderProduct('prime')">Copia testo DM</button>
+              <button class="btn-bag-add" onclick="addToBag('prime')">Metti nella borsa</button>
+            </div>
+            <button class="btn-details" onclick="openModal('prime')">Dettagli</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BANNER PUBBLICITARIO ROSSO STILE SUBITO -->
+    <div class="subito-xmas-banner" id="subitoXmasBanner">
+      <div>
+        <span class="subito-xmas-tag">Promo Stagionale • AXIS//ONE</span>
+        <h3 class="subito-xmas-title">Preparati agli sconti natalizi</h3>
+        <p class="subito-xmas-sub">Nuove offerte e drop in arrivo per le feste. Continua a scorrere per vedere tutti i capi o apri il box natalizio.</p>
+      </div>
+      <div class="subito-xmas-actions">
+        <button type="button" class="subito-xmas-btn" onclick="openXmasPopup()">Apri box natalizio</button>
+        <button type="button" class="subito-xmas-hide" onclick="hideSubitoBanner()">Nascondi</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo" class="home-view">
+  <div class="chisiamo-inner">
+    <div class="chisiamo-img-wrap">
+      <div class="chisiamo-img-placeholder" id="chisiamoImg">[ FOTO ORIZZONTALE ]</div>
+      <div class="chisiamo-img-label">AXIS//ONE</div>
+    </div>
+    <div class="chisiamo-text">
+      <p class="section-label">Chi siamo</p>
+      <h2 class="chisiamo-title">Nati ad<br>Alife.<br>Cresciuti<br>per strada.</h2>
+      <p class="chisiamo-desc">AXIS//ONE nasce in Campania da tre ragazzi con una visione chiara: creare capi che parlano prima ancora che tu apra bocca. Due divisioni, un'identità precisa, zero compromessi.</p>
+      <p class="team-title">Il team</p>
+      <div class="team-list">
+        <div class="team-member">
+          <div class="team-name">Leonardo Masullo</div>
+          <div class="team-role">Fondatore · Direttore creativo · Grafico principale · Referente del brand</div>
+        </div>
+        <div class="team-member">
+          <div class="team-name">Alfonso Farese</div>
+          <div class="team-role">Brand ambassador · Volto del brand · Relazioni esterne · Content creator</div>
+        </div>
+        <div class="team-member">
+          <div class="team-name">Alessandro Fappiano</div>
+          <div class="team-role">Graphic designer dedicato · Sviluppo visivo delle collezioni</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGINA DEDICATA: FOMO//2LIFE -->
+<section id="fomo" class="dedicated-page">
+  <div class="fomo-inner">
+    <a href="#home" class="back-home-link light">← Torna alla Home</a>
+    <div class="fomo-header">
+      <div>
+        <p class="section-label" style="color:#666;">Pagina Dedicata — Lookbook</p>
+        <h2 class="fomo-title">FOMO//2LIFE</h2>
+      </div>
+      <p class="fomo-tagline"><strong>Grafica pulita, tessuti pesanti, stampe ad alta definizione.</strong> Lookbook completo della linea FOMO//2LIFE.</p>
+    </div>
+
+    <div class="lookbook-header">
+      <h3 class="lookbook-title">Lookbook // FOMO</h3>
+      <span style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#777;">Archivio Visivo</span>
+    </div>
+    <div class="fomo-grid">
+      <div class="fomo-cell"><img src="fomo1.jpeg" alt="FOMO//2LIFE 1"></div>
+      <div class="fomo-cell"><img src="fomo2.jpeg" alt="FOMO//2LIFE 2"></div>
+      <div class="fomo-cell"><img src="fomo3.jpeg" alt="FOMO//2LIFE 3"></div>
+      <div class="fomo-cell"><img src="fomo4.jpeg" alt="FOMO//2LIFE 4"></div>
+      <div class="fomo-cell"><img src="fomo5.jpeg" alt="FOMO//2LIFE 5"></div>
+      <div class="fomo-cell"><img src="fomo6.jpeg" alt="FOMO//2LIFE 6"></div>
+    </div>
+    <div class="fomo-manifesto">
+      <p>FOMO//2LIFE è la faccia pulita di AXIS//ONE. Quella che guarda dritto, non si nasconde e non ha bisogno di giustificarsi. Ogni scelta grafica è lì perché ci doveva stare: né un millimetro in più, né uno in meno.</p>
+      <p class="fomo-last">Non segue. Viene seguita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGINA DEDICATA: RAW//2LIFE -->
+<section id="raw" class="dedicated-page">
+  <div class="raw-inner">
+    <a href="#home" class="back-home-link">← Torna alla Home</a>
+    <div class="raw-header">
+      <div>
+        <span class="raw-tag">Divisione 02 — Senza Filtri</span>
+        <h2 class="raw-title">RAW<span class="slash">//</span>2LIFE</h2>
+      </div>
+    </div>
+    <div class="raw-grid">
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1410;color:#6e5a42;">Foto 1</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#141a10;color:#4e6535;">Foto 2</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1610;color:#6e5a38;">Foto 3</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a1200;color:#8B3A1A;">Foto 4</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#141410;color:#5c5848;">Foto 5</div></div>
+      <div class="raw-cell"><div class="raw-cell-placeholder" style="background:#1a150e;color:#6e4a32;">Foto 6</div></div>
+    </div>
+    <div class="raw-text-block">
+      <p>Tessuti pesanti, cuciture solide, stampe che resistono ai lavaggi. RAW//2LIFE è l'ombra di AXIS//ONE: grafiche grezze e distorte che parlano di strada, cemento e realtà senza filtri.</p>
+      <p class="raw-last">Non è per tutti. Ed è esattamente questo il punto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti" class="home-view">
+  <div class="contatti-inner">
+    <div class="contatti-left">
+      <p class="contatti-section-label">Contatti &amp; Ordini</p>
+      <div class="contatti-names">
+        Leonardo Masullo
+        <span>Fondatore &amp; Direttore Creativo</span>
+        Alfonso Farese
+        <span>Brand Ambassador &amp; Content Creator</span>
+        Alessandro Fappiano
+        <span>Graphic Designer</span>
+      </div>
+      <div class="social-list">
+        <a href="https://instagram.com/_axis.one_" target="_blank" class="social-item">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </div>
+          <span class="social-handle">@_axis.one_ (Instagram)</span>
+        </a>
+        <a href="https://www.tiktok.com/@axis.one25" target="_blank" class="social-item">
+          <div class="social-icon">
+            <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </div>
+          <span class="social-handle">@axis.one25 (TikTok)</span>
+        </a>
+      </div>
+      <p class="contatti-dm">Per capi personalizzati o articoli con stampa all-over, scrivici in DM su Instagram o TikTok: chatta direttamente con il nostro team design e costruiamo insieme il tuo pezzo.</p>
+    </div>
+    <div class="contatti-right">
+      <h2 class="contatti-big">Fatti<br>sentire.</h2>
+      <p class="contatti-tagline">Nessun modulo freddo o attesa infinita. Abbiamo una DM sempre aperta e la voglia di portare il nostro stile addosso a chi lo sa portare davvero.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">AXIS//ONE &copy; 2026</span>
+  <span class="footer-copy">Alife, Campania — Streetwear</span>
+</footer>
+
+<!-- QUICK VIEW PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-gallery">
+      <img src="" alt="Prodotto" class="modal-main-img" id="modalMainImg">
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-body">
+      <span class="modal-cat">AXIS//ONE — Drop Ricorrenti</span>
+      <h3 class="modal-title" id="modalTitle">Titolo Prodotto</h3>
+      <div class="modal-price">€59,99</div>
+      <ul class="modal-specs" id="modalSpecs">
+        <li>Vestibilità Unisex Relaxed / Street Fit</li>
+        <li>Cotone pesante ad alta densità (Heavyweight)</li>
+        <li>Stampa frontale AXIS//ONE + maxi grafica posteriore</li>
+        <li>Spedizione tracciata in tutta Italia in 24/48h</li>
+      </ul>
+      <p style="font-size:0.78rem;color:#555;line-height:1.5;">Puoi copiare subito il testo per il DM oppure mettere questa variante nella borsa per ordinarla insieme ad altri capi.</p>
+      <div class="modal-actions-stack">
+        <button class="btn-order" id="modalOrderBtn">Copia testo per DM</button>
+        <button class="btn-bag-add" id="modalBagBtn">Metti nella borsa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BORSA / CARRELLO E-COMMERCE -->
+<div class="bag-backdrop" id="bagBackdrop" onclick="closeBagOnBg(event)">
+  <div class="bag-drawer">
+    <div class="bag-head">
+      <h3>Carrello / Borsa</h3>
+      <button type="button" class="bag-close" onclick="closeBag()">&#10005;</button>
+    </div>
+
+    <div class="bag-items" id="bagItems"></div>
+
+    <div class="payment-box">
+      <label class="payment-label" for="paymentMethod">Metodo di pagamento</label>
+      <select class="payment-select" id="paymentMethod" onchange="updatePaymentBox()">
+        <option value="Link Revolut">Disponibile pagamento tramite link Revolut</option>
+        <option value="Conferma in DM">Conferma e accordo in DM (@_axis.one_)</option>
+      </select>
+      <div class="payment-info" id="paymentInfo"></div>
+    </div>
+
+    <div class="bag-footer">
+      <div class="bag-total">
+        <span>Totale carrello</span>
+        <span id="bagTotal">€0,00</span>
+      </div>
+      <button type="button" class="btn-order" onclick="copyBagOrder()">Copia riepilogo ordine per DM</button>
+      <button type="button" class="btn-details" onclick="clearBag()">Svuota carrello</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="orderToast">
+  <strong id="toastTitle">Fatto!</strong>
+  <span id="toastText">Azione completata.</span>
+</div>
+
+<script>
+// INSERISCI QUI IL TUO LINK REVOLUT NEL TUO FILE LOCALE
+var AXIS_PAYMENT_CONFIG = {
+  intestatario: "AXIS//ONE",
+  revolutLink: "https://revolut.me/sonia8i21",
+  revolutTag: "@_axis.one_"
+};
+
+var DEDICATED_TITLES = {
+  fomo: 'FOMO//2LIFE — AXIS//ONE',
+  raw: 'RAW//2LIFE — AXIS//ONE'
+};
+var HOME_TITLE = document.title;
+
+function applyRoute(){
+  var h = window.location.hash.replace('#','');
+  var wasDedicated = document.body.classList.contains('dedicated-view');
+  document.querySelectorAll('.dedicated-page').forEach(function(p){ p.classList.remove('active'); });
+
+  if(DEDICATED_TITLES[h]){
+    document.body.classList.add('dedicated-view');
+    document.getElementById(h).classList.add('active');
+    document.title = DEDICATED_TITLES[h];
+    closeXmasPopup();
+    window.scrollTo({top:0, behavior:'instant'});
+  } else {
+    document.body.classList.remove('dedicated-view');
+    document.title = HOME_TITLE;
+    var target = h ? document.getElementById(h) : null;
+    if(target){ target.scrollIntoView(); }
+    else if(wasDedicated){ window.scrollTo({top:0, behavior:'instant'}); }
+  }
+}
+
+(function(){
+  // compatibilità con i vecchi link ?vista=fomo
+  var vista = new URLSearchParams(window.location.search).get('vista');
+  if(vista && DEDICATED_TITLES[vista]){
+    history.replaceState(null, '', window.location.pathname + '#' + vista);
+  }
+  window.addEventListener('hashchange', applyRoute);
+  applyRoute();
+  setTimeout(function(){
+    if(!document.body.classList.contains('dedicated-view')) openXmasPopup();
+  }, 650);
+})();
+
+function openXmasPopup(){
+  var el = document.getElementById('xmasPopup');
+  if(el) el.classList.add('open');
+}
+function closeXmasPopup(){
+  var el = document.getElementById('xmasPopup');
+  if(el) el.classList.remove('open');
+}
+function closeXmasPopupOnBg(e){
+  if(e.target.id === 'xmasPopup') closeXmasPopup();
+}
+function hideSubitoBanner(){
+  var b = document.getElementById('subitoXmasBanner');
+  if(b) b.style.display = 'none';
+}
+
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+var productsState = {
+  freedom: {
+    base: 'Bianca',
+    gfx: 'Verde',
+    size: 'L',
+    price: 59.99,
+    priceText: '€59,99'
+  },
+  prime: {
+    base: 'Bianca',
+    size: 'L',
+    price: 59.99,
+    priceText: '€59,99'
+  }
+};
+
+var bagList = [];
+
+function showToast(title, text){
+  var toast = document.getElementById('orderToast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastText').textContent = text;
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4500);
+}
+
+function getFreedomBackImage(base, gfx){
+  if(base === 'Nera'){
+    if(gfx === 'Viola') return 'hoodie-freedom-black-purple.jpeg';
+    if(gfx === 'Azzurra') return 'hoodie-freedom-black-blue.jpeg';
+    return 'hoodie-freedom-black-green.jpeg';
+  }
+  if(gfx === 'Viola') return 'hoodie-freedom-white-purple.jpeg';
+  if(gfx === 'Azzurra') return 'hoodie-freedom-white-blue.jpeg';
+  return 'hoodie-freedom-white-green.jpeg';
+}
+
+function getPrimeBackImage(base){
+  return base === 'Nera' ? 'hoodie-prime-black.jpeg' : 'hoodie-prime-white.jpeg';
+}
+
+function getFrontImage(base){
+  return base === 'Nera' ? 'hoodie-front-black.jpeg' : 'hoodie-front-white.jpeg';
+}
+
+function updateFreedomUI(){
+  var s = productsState.freedom;
+  document.getElementById('freedom-title').textContent = 'Hoodie Unisex con Cappuccio FREEDOM ' + s.base + '/' + s.gfx;
+  document.getElementById('freedom-img-back').src = getFreedomBackImage(s.base, s.gfx);
+  document.getElementById('freedom-img-front').src = getFrontImage(s.base);
+}
+
+function selectFreedomBase(val, btn){
+  productsState.freedom.base = val;
+  document.getElementById('freedom-base-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateFreedomUI();
+}
+
+function selectFreedomGfx(val, btn){
+  productsState.freedom.gfx = val;
+  document.getElementById('freedom-gfx-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateFreedomUI();
+}
+
+function selectPrimeBase(val, btn){
+  productsState.prime.base = val;
+  document.getElementById('prime-base-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prime-title').textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + val;
+  document.getElementById('prime-img-back').src = getPrimeBackImage(val);
+  document.getElementById('prime-img-front').src = getFrontImage(val);
+}
+
+function selectSize(prodKey, val, btn){
+  productsState[prodKey].size = val;
+  document.getElementById(prodKey + '-size-label').textContent = val;
+  btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function buildSingleMessage(prodKey){
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    return "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio FREEDOM " + f.base + "/" + f.gfx + "\n- Colore Felpa: " + f.base + "\n- Colore Grafica: " + f.gfx + "\n- Taglia: " + f.size + "\n- Prezzo: " + f.priceText;
+  }
+  var p = productsState.prime;
+  return "Ciao AXIS//ONE! Vorrei ordinare:\n- Capo: Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base + "\n- Colore Felpa: " + p.base + "\n- Taglia: " + p.size + "\n- Prezzo: " + p.priceText;
+}
+
+function copyTextSafe(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).catch(function(){});
+  }
+}
+
+function orderProduct(prodKey){
+  var msg = buildSingleMessage(prodKey);
+  copyTextSafe(msg);
+  showToast("Testo per DM copiato!", "Incolla il messaggio in DM su @_axis.one_. Stiamo aprendo Instagram...");
+  setTimeout(function(){
+    window.open('https://instagram.com/_axis.one_', '_blank');
+  }, 900);
+}
+
+function addToBag(prodKey){
+  var item;
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    item = {
+      key: 'freedom-' + f.base + '-' + f.gfx + '-' + f.size,
+      name: 'Hoodie FREEDOM ' + f.base + '/' + f.gfx,
+      meta: 'Base ' + f.base + ' · Grafica ' + f.gfx + ' · Taglia ' + f.size,
+      price: f.price,
+      qty: 1
+    };
+  } else {
+    var p = productsState.prime;
+    item = {
+      key: 'prime-' + p.base + '-' + p.size,
+      name: "Hoodie I'M IN PRIME " + p.base,
+      meta: 'Base ' + p.base + ' · Taglia ' + p.size,
+      price: p.price,
+      qty: 1
+    };
+  }
+  var existing = bagList.find(function(x){ return x.key === item.key; });
+  if(existing){
+    existing.qty += 1;
+  } else {
+    bagList.push(item);
+  }
+  renderBag();
+  showToast("Messo nel carrello!", "Capo aggiunto alla tua borsa/carrello.");
+}
+
+function changeQty(index, delta){
+  if(!bagList[index]) return;
+  bagList[index].qty += delta;
+  if(bagList[index].qty <= 0){
+    bagList.splice(index, 1);
+  }
+  renderBag();
+}
+
+function removeFromBag(index){
+  bagList.splice(index, 1);
+  renderBag();
+}
+
+function clearBag(){
+  bagList = [];
+  renderBag();
+}
+
+function hasValidRevolutLink(){
+  return AXIS_PAYMENT_CONFIG.revolutLink &&
+    AXIS_PAYMENT_CONFIG.revolutLink !== "INSERISCI_QUI_IL_TUO_LINK_REVOLUT" &&
+    (AXIS_PAYMENT_CONFIG.revolutLink.indexOf("http://") === 0 || AXIS_PAYMENT_CONFIG.revolutLink.indexOf("https://") === 0);
+}
+
+function updatePaymentBox(){
+  var method = document.getElementById('paymentMethod').value;
+  var box = document.getElementById('paymentInfo');
+  if(method === 'Link Revolut'){
+    if(hasValidRevolutLink()){
+      box.innerHTML = '<strong>Pagamento tramite link Revolut:</strong> disponibile su <em>' + AXIS_PAYMENT_CONFIG.intestatario + '</em>.<br>' +
+        '<a href="' + AXIS_PAYMENT_CONFIG.revolutLink + '" target="_blank" rel="noopener" class="payment-link-btn">Apri link Revolut</a>';
+    } else {
+      box.innerHTML = '<strong>Pagamento tramite link Revolut:</strong> disponibile. Inserisci il tuo link reale in <code>AXIS_PAYMENT_CONFIG.revolutLink</code> nel codice locale per attivare il bottone diretto.';
+    }
+  } else {
+    box.innerHTML = '<strong>Conferma in DM:</strong> invia il riepilogo ordine su Instagram <em>@_axis.one_</em> per concordare i dettagli.';
+  }
+}
+
+function renderBag(){
+  var totalQty = bagList.reduce(function(acc, el){ return acc + el.qty; }, 0);
+  document.getElementById('bagCount').textContent = totalQty;
+  var wrap = document.getElementById('bagItems');
+  var totalEl = document.getElementById('bagTotal');
+  if(!bagList.length){
+    wrap.innerHTML = '<p style="font-size:0.84rem;color:#666;">Il carrello è vuoto. Scegli una felpa e clicca su "Metti nella borsa".</p>';
+    totalEl.textContent = '€0,00';
+    return;
+  }
+  var sum = 0;
+  wrap.innerHTML = bagList.map(function(item, idx){
+    var lineSum = item.price * item.qty;
+    sum += lineSum;
+    return '<div class="bag-item">' +
+      '<div><div class="bag-item-title">' + item.name + '</div>' +
+      '<div class="bag-item-meta">' + item.meta + ' — €' + lineSum.toFixed(2).replace('.', ',') + '</div></div>' +
+      '<div class="bag-qty-box">' +
+        '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button>' +
+        '<span class="qty-val">' + item.qty + '</span>' +
+        '<button type="button" class="qty-btn" onclick="changeQty(' + idx + ', 1)">+</button>' +
+        '<button type="button" class="bag-remove" onclick="removeFromBag(' + idx + ')">✕</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  totalEl.textContent = '€' + sum.toFixed(2).replace('.', ',');
+}
+
+function copyBagOrder(){
+  if(!bagList.length){
+    showToast("Carrello vuoto", "Aggiungi almeno un capo prima di copiare il riepilogo.");
+    return;
+  }
+  var method = document.getElementById('paymentMethod').value;
+  var sum = bagList.reduce(function(acc, el){ return acc + (el.price * el.qty); }, 0);
+  var lines = ["Ciao AXIS//ONE! Vorrei ordinare questi capi:"];
+  bagList.forEach(function(el, i){
+    var lineTotal = el.price * el.qty;
+    lines.push((i + 1) + ") " + el.qty + "x " + el.name + " (" + el.meta + ") - €" + lineTotal.toFixed(2).replace('.', ','));
+  });
+  lines.push("Modalità: " + method);
+  if(method === 'Link Revolut' && hasValidRevolutLink()){
+    lines.push("Link Revolut: " + AXIS_PAYMENT_CONFIG.revolutLink);
+  }
+  lines.push("Totale: €" + sum.toFixed(2).replace('.', ','));
+  copyTextSafe(lines.join("\n"));
+  showToast("Riepilogo copiato!", "Incolla l'ordine in DM su @_axis.one_.");
+  setTimeout(function(){
+    window.open('https://instagram.com/_axis.one_', '_blank');
+  }, 900);
+}
+
+function openBag(){
+  renderBag();
+  updatePaymentBox();
+  document.getElementById('bagBackdrop').classList.add('open');
+}
+function closeBag(){
+  document.getElementById('bagBackdrop').classList.remove('open');
+}
+function closeBagOnBg(e){
+  if(e.target.id === 'bagBackdrop') closeBag();
+}
+
+function openModal(prodKey){
+  var modal = document.getElementById('productModal');
+  var mainImg = document.getElementById('modalMainImg');
+  var thumbs = document.getElementById('modalThumbs');
+  var title = document.getElementById('modalTitle');
+  var orderBtn = document.getElementById('modalOrderBtn');
+  var bagBtn = document.getElementById('modalBagBtn');
+
+  thumbs.innerHTML = '';
+  var images = [];
+
+  if(prodKey === 'freedom'){
+    var f = productsState.freedom;
+    title.textContent = 'Hoodie Unisex con Cappuccio FREEDOM ' + f.base + '/' + f.gfx;
+    images = [getFreedomBackImage(f.base, f.gfx), getFrontImage(f.base)];
+  } else {
+    var p = productsState.prime;
+    title.textContent = "Hoodie Unisex con Cappuccio I'M IN PRIME " + p.base;
+    images = [getPrimeBackImage(p.base), getFrontImage(p.base)];
+  }
+
+  mainImg.src = images[0];
+  images.forEach(function(src, idx){
+    var img = document.createElement('img');
+    img.src = src;
+    img.className = 'modal-thumb' + (idx === 0 ? ' active' : '');
+    img.onclick = function(){
+      mainImg.src = src;
+      thumbs.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+      img.classList.add('active');
+    };
+    thumbs.appendChild(img);
+  });
+
+  orderBtn.onclick = function(){
+    closeModal();
+    orderProduct(prodKey);
+  };
+
+  bagBtn.onclick = function(){
+    addToBag(prodKey);
+    closeModal();
+    openBag();
+  };
+
+  modal.classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('productModal').classList.remove('open');
+}
+function closeModalOnBg(e){
+  if(e.target.id === 'productModal') closeModal();
+}
+
+renderBag();
+updatePaymentBox();
+</script>
+</body>
+</html>
